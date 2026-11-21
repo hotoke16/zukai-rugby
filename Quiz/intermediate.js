@@ -947,6 +947,7 @@ const intermediateData = [
     ans: [2],
     tags: ["トライエリア", "得点"],
     exp: "トライラインドロップアウトで再開されます。",
+    expImages: ["../img/37.ヘルドアップ (2).jpg"]
   },
   {
     id: "tr03",
@@ -959,6 +960,7 @@ const intermediateData = [
     ans: [2],
     tags: ["トライエリア", "得点"],
     exp: "トライラインドロップアウトで再開されます(2026年7月よりルール改正されました)。",
+    expImages: ["../img/ボールデッド.jpg"]
   },
   {
     id: "tr04",
@@ -971,6 +973,7 @@ const intermediateData = [
     ans: [2],
     tags: ["トライエリア", "得点"],
     exp: "トライラインドロップアウトで再開されます。",
+    expImages: ["../img/タッチダウン.jpg"]
   },
   {
     id: "tr05",
@@ -983,6 +986,7 @@ const intermediateData = [
     ans: [2],
     tags: ["トライエリア", "得点"],
     exp: "トライラインドロップアウトで再開されます。",
+    expImages: ["../img/ディフェンスデッド (1).jpg","../img/ディフェンスデッド (2).jpg"]
   },
   {
     id: "tr06",
