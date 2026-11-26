@@ -15,28 +15,29 @@ const STUDY_THEMES = [
         title: "人数",
         // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
         images: [
-          "images/basic-players-1.png",
-          "images/basic-players-2.png"
+          "/img/1.人数 (1).JPG",
+          "/img/1.人数 (2).JPG",
+          "/img/1.人数 (3).JPG",
         ],
         explanation:
-          "ラグビーは1チーム15人、両チーム合わせて30人でプレーするスポーツです。\n大きく分けて、スクラムやラインアウトで体を張る『フォワード（FW：1〜8番）』8人と、パスやキックでトライを狙う『バックス（BK：9〜15番）』7人に役割が分かれています。",
+          "ラグビーのプレイヤー数は1チームで15人。スクラムやラインアウトというセットプレーを担当し、身体が大きくてぶつかることが多いフォワード8人、パスやキックスキルが必要で、足が速いバックス7人で構成される。",
         // 関連動画（X・Instagram）※ない場合は [] にすれば枠ごと非表示になります
         relatedVideos: [
-          {
-            platform: "x", // "x" または "instagram"
-            title: "【X】15人のポジション役割まとめ",
-            url: "https://x.com/zukai_rugby"
-          },
-          {
-            platform: "instagram",
-            title: "【Instagram】FWとBKの違いを図解！",
-            url: "https://www.instagram.com/"
-          }
+          // {
+          //   platform: "x", // "x" または "instagram"
+          //   title: "【X】15人のポジション役割まとめ",
+          //   url: "https://x.com/zukai_rugby"
+          // },
+          // {
+          //   platform: "instagram",
+          //   title: "【Instagram】FWとBKの違いを図解！",
+          //   url: "https://www.instagram.com/"
+          // }
         ],
         // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
         youtubeVideo: {
-          title: "【徹底解説】15人制ラグビーのポジションと人数の基本",
-          url: "https://www.youtube.com/channel/UCGEcylwCeBrQn1Jbqdkdz_g"
+          // title: "【徹底解説】15人制ラグビーのポジションと人数の基本",
+          // url: "https://www.youtube.com/channel/UCGEcylwCeBrQn1Jbqdkdz_g"
         }
       },
       {
