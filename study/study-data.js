@@ -44,18 +44,13 @@ const STUDY_THEMES = [
         id: "basic-freedom",
         title: "自由さ",
         images: [
-          "images/basic-freedom-1.png"
+          "/img/2.自由さ (1).jpg",
+          "/img/2.自由さ (2).jpg"
         ],
         explanation:
-          "ラグビー最大の魅力は『自由度の高さ』にあります。\nボールを持って走る・後ろにパスする・前にキックする、すべてプレーヤーの判断で自由に選択できます。また、攻守が常に連続し、全員が攻撃も防御も行うのが特徴です。",
+          "ラグビーはボールを持って走る（ラン）・投げる（パス）・蹴る（キック）など自由に攻めることができる。止めにくる相手に対して、手を使って弾き返したり（ハンドオフ）、身体を当てに行く（ヒット）こともできる。",
         // 関連動画が1つだけの場合の例（自動で横幅いっぱいの見やすいデザインになります）
-        relatedVideos: [
-          {
-            platform: "x",
-            title: "【X】アメフトとラグビーの決定的な違い",
-            url: "https://x.com/zukai_rugby"
-          }
-        ],
+        relatedVideos: [],
         youtubeVideo: null // YouTube動画がまだない場合は null
       },
       {
@@ -65,10 +60,7 @@ const STUDY_THEMES = [
         explanation:
           "反則やボールがタッチラインの外に出た後、試合を再開するための決まった形が『セットプレー』です。\n代表的なものに、FW8人同士が組み合う『スクラム』と、ラインの外からボールを投げ入れる『ラインアウト』があります。",
         relatedVideos: [], // 関連動画がない場合は []
-        youtubeVideo: {
-          title: "スクラムとラインアウトの基本ルールを3分で理解！",
-          url: "https://www.youtube.com/channel/UCGEcylwCeBrQn1Jbqdkdz_g"
-        }
+        youtubeVideo: null
       },
       {
         id: "basic-knock-throw",
@@ -78,22 +70,8 @@ const STUDY_THEMES = [
         ],
         explanation:
           "ラグビーでは『ボールを前に落とす・前に投げる』ことが禁止されています。\n・ノックフォワード（旧ノックオン）：手や腕に当たってボールが前に落ちる反則\n・スローフォワード：味方へ前方向にパスを投げてしまう反則\nどちらも相手ボールのスクラムで再開となります。",
-        relatedVideos: [
-          {
-            platform: "x",
-            title: "【X】ノックフォワードの判定基準",
-            url: "https://x.com/zukai_rugby"
-          },
-          {
-            platform: "instagram",
-            title: "【Instagram】前パスに見えるのに反則じゃない理由",
-            url: "https://www.instagram.com/"
-          }
-        ],
-        youtubeVideo: {
-          title: "【ルール解説】ノックフォワードとスローフォワードの境界線",
-          url: "https://www.youtube.com/channel/UCGEcylwCeBrQn1Jbqdkdz_g"
-        }
+        relatedVideos: [], // 関連動画がない場合は []
+        youtubeVideo: null
       },
       {
         id: "basic-territory",
@@ -107,9 +85,11 @@ const STUDY_THEMES = [
       {
         id: "basic-scoring",
         title: "得点",
-        images: [],
+        images: [
+          "/img/6.得点.jpg"
+        ],
         explanation:
-          "ラグビーの得点方法は4種類あります。\n・トライ（5点）：相手インゴールにボールを地面につける\n・コンバージョンゴール（2点）：トライ後に狙うキック\n・ペナルティゴール（3点）：相手の重い反則から狙うキック\n・ドロップゴール（3点）：プレー中にワンバウンドさせて蹴り入れるキック",
+          "ラグビーの得点の入り方は以下の4つ\n◯トライ：5点\n◯コンバージョンゴール（トライ後）：2点\n◯ペナルティゴール（ペナルティ後）：3点\n◯ドロップゴール（プレー中）：3点",
         relatedVideos: [],
         youtubeVideo: null
       }
