@@ -11,7 +11,7 @@ const STUDY_THEMES = [
     isPublished: true, // true = 公開中 / false = 準備中（クリック不可）
     lessons: [
       {
-        id: "basic-players",
+        id: "basic-01",
         title: "人数",
         // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
         images: [
@@ -41,7 +41,7 @@ const STUDY_THEMES = [
         }
       },
       {
-        id: "basic-freedom",
+        id: "basic-02",
         title: "自由さ",
         images: [
           "/img/2.自由さ (1).jpg",
@@ -54,36 +54,44 @@ const STUDY_THEMES = [
         youtubeVideo: null // YouTube動画がまだない場合は null
       },
       {
-        id: "basic-setpiece",
+        id: "basic-03",
         title: "セットプレー",
-        images: [], // 画像が未作成でもエラーにならずテキスト中心で綺麗に表示されます
-        explanation:
-          "反則やボールがタッチラインの外に出た後、試合を再開するための決まった形が『セットプレー』です。\n代表的なものに、FW8人同士が組み合う『スクラム』と、ラインの外からボールを投げ入れる『ラインアウト』があります。",
-        relatedVideos: [], // 関連動画がない場合は []
-        youtubeVideo: null
-      },
-      {
-        id: "basic-knock-throw",
-        title: "ノックフォワード・スローフォワード",
         images: [
-          "images/basic-forward-1.png"
+          "/img/3.セットプレー (1).jpg",
+          "/img/3.セットプレー (2).jpg",
+          "/img/3.セットプレー (3).jpg"
         ],
         explanation:
-          "ラグビーでは『ボールを前に落とす・前に投げる』ことが禁止されています。\n・ノックフォワード（旧ノックオン）：手や腕に当たってボールが前に落ちる反則\n・スローフォワード：味方へ前方向にパスを投げてしまう反則\nどちらも相手ボールのスクラムで再開となります。",
+          "ラグビーでは、試合再開方法にセットプレーと言われるスクラム・ラインアウト（他キックオフ）がある。スクラムはFW8人全員が押し合い、ラインアウトではFWが空中でボールを奪い合う。",
         relatedVideos: [], // 関連動画がない場合は []
         youtubeVideo: null
       },
       {
-        id: "basic-territory",
-        title: "陣取りゲーム",
-        images: [],
+        id: "basic-04",
+        title: "ノックフォワード・スローフォワード",
+        images: [
+          "/img/4.ノックフォワード・スローフォワード (1).jpg",
+          "/img/4.ノックフォワード・スローフォワード (2).jpg",
+        ],
         explanation:
-          "ラグビーは究極の『陣取り合戦』です。\nパスは後ろにしか投げられませんが、走ることとキックで陣地を前進させます。自陣の深い位置ではキックで大きく敵陣へ押し戻し、敵陣深くに入ったらパスやモールでトライを取り切ります。",
+          "ラグビーはボールを前（厳密に言うと進行方向）に落とす、投げると反則となる。スクラムで相手ボールから再スタートする。",
+        relatedVideos: [], // 関連動画がない場合は []
+        youtubeVideo: null
+      },
+      {
+        id: "basic-05",
+        title: "陣取りゲーム",
+        images: [
+          "/img/5.キック基礎 (1).JPG",
+          "/img/5.キック基礎 (2).JPG",
+        ],
+        explanation:
+          "ラグビーは基本、陣取りゲームである。敵陣に入るため、キックを有効に使う。敵陣に入り込むため、あえてタッチに出す場合もある。",
         relatedVideos: [],
         youtubeVideo: null
       },
       {
-        id: "basic-scoring",
+        id: "basic-06",
         title: "得点",
         images: [
           "/img/6.得点.jpg"
@@ -99,7 +107,43 @@ const STUDY_THEMES = [
   // ==========================================
   // 2〜13：準備中のテーマ（公開する時に isPublished: true にし、lessons を追加）
   // ==========================================
-  { id: "ruck", title: "ラック", isPublished: false, lessons: [] },
+  { 
+    id: "ruck",
+    title: "ラック",
+    isPublished: true,
+    lessons: [
+      {
+        id: "ruck-01",
+        title: "ラックの成立条件",
+        // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
+        images: [
+          "/img/14.ラック (1).JPG",
+          "/img/14.ラック (2).JPG",
+          "/img/14.ラック (3).JPG",
+          "/img/14.ラック (4).JPG",
+        ],
+        explanation:
+          "タックルが起きるとボールを奪おうとするディフェンス側と守ろうとするアタック側のプレイヤーが集まり、ラックが形成される。ラックは両チームが1人以上組み合ったら成立する。ラック成立後はラック参加プレイヤーは手を使ってはいけない。",
+        // 関連動画（X・Instagram）※ない場合は [] にすれば枠ごと非表示になります
+        relatedVideos: [
+          // {
+          //   platform: "x", // "x" または "instagram"
+          //   title: "【X】15人のポジション役割まとめ",
+          //   url: "https://x.com/zukai_rugby"
+          // },
+          // {
+          //   platform: "instagram",
+          //   title: "【Instagram】FWとBKの違いを図解！",
+          //   url: "https://www.instagram.com/"
+          // }
+        ],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: {
+          // title: "【徹底解説】15人制ラグビーのポジションと人数の基本",
+          // url: "https://www.youtube.com/channel/UCGEcylwCeBrQn1Jbqdkdz_g"
+        }
+      },
+    ] },
   { id: "advantage", title: "アドバンテージ", isPublished: false, lessons: [] },
   { id: "scrum", title: "スクラム", isPublished: false, lessons: [] },
   { id: "lineout", title: "ラインアウト", isPublished: false, lessons: [] },
