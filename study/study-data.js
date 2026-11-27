@@ -143,6 +143,68 @@ const STUDY_THEMES = [
           // url: "https://www.youtube.com/channel/UCGEcylwCeBrQn1Jbqdkdz_g"
         }
       },
+      {
+        id: "ruck-02",
+        title: "ボールキャリア―の義務(ノットリリースザボール)",
+        // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
+        images: [
+          "/img/8.スチール (1).JPG",
+          "/img/8.スチール (2).JPG",
+          "/img/8.スチール (3).JPG",
+          "/img/8.スチール (4).JPG",
+        ],
+        explanation:
+          "タックルをされ、地面に倒れたらボールを離す(リリースをする)必要がある。ボールを離させない、あるいは離されたボールを奪うスチールというプレーがある。ボールを離さないとノットリリースザボールの反則となる。",
+        // 関連動画（X・Instagram）※ない場合は [] にすれば枠ごと非表示になります
+        relatedVideos: [
+          {
+            platform: "x", // "x" または "instagram"
+            title: "スチールとノットリリースザボール その1",
+            url: "https://x.com/rugbyworldcup/status/1713310859009613917"
+          },
+          // {
+          //   platform: "instagram",
+          //   title: "【Instagram】FWとBKの違いを図解！",
+          //   url: "https://www.instagram.com/"
+          // }
+        ],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: {
+          title: "【ラグビールール】ラック（ブレイクダウン）の反則でよくある勘違い！ノットリリース・ハンド・ホールディングを徹底図解",
+          url: "https://youtu.be/myQNJSu9bsg"
+        }
+      },
+      {
+        id: "ruck-03",
+        title: "ボールキャリア―の義務(ノットロールアウェイ)",
+        // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
+        images: [
+          "/img/19.ノットロールアウェイ (1).JPG",
+          "/img/19.ノットロールアウェイ (2).JPG",
+          "/img/19.ノットロールアウェイ (3).JPG",
+          "/img/19.ノットロールアウェイ (4).JPG",
+        ],
+        explanation:
+          "タックルをした選手は、倒れたままボールが出てくるのを邪魔してはならない。タックラーは相手の球出しの邪魔にならないようにすぐその場から離れる(ロールアウェイ)必要があり、離れられない場合はノットロールアウェイの反則となる。",
+        // 関連動画（X・Instagram）※ない場合は [] にすれば枠ごと非表示になります
+        relatedVideos: [
+          {
+            platform: "x", // "x" または "instagram"
+            title: "ロールアウェイできず、相手にアドバンテージが出た場面",
+            url: "https://x.com/AllBlacks/status/1810962414436839760"
+          },
+          {
+            platform: "x",
+            title: "ロールアウェイの成功例(青の21番)",
+            url: "https://x.com/EnglandRugby/status/1987241999376798103"
+          }
+        ],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: {
+          // title: "【徹底解説】15人制ラグビーのポジションと人数の基本",
+          // url: "https://www.youtube.com/channel/UCGEcylwCeBrQn1Jbqdkdz_g"
+        }
+      },
     ] },
   { id: "advantage", title: "アドバンテージ", isPublished: false, lessons: [] },
   { id: "scrum", title: "スクラム", isPublished: false, lessons: [] },
