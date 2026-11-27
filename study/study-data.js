@@ -230,6 +230,37 @@ const STUDY_THEMES = [
           url: "https://youtu.be/myQNJSu9bsg"
         }
       },
+      {
+        id: "ruck-05",
+        title: "ラックのオフサイドライン",
+        // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
+        images: [
+          "/img/20.ラックのオフサイドライン (1).JPG",
+          "/img/20.ラックのオフサイドライン (2).JPG",
+          "/img/20.ラックのオフサイドライン (3).JPG",
+        ],
+        explanation:
+          "ラック形成後、各チーム最後尾のラック参加プレイヤーの足がオフサイドラインとなる。各チームはオフサイドラインを超えた位置でプレーしてはならない。",
+        // 関連動画（X・Instagram）※ない場合は [] にすれば枠ごと非表示になります
+        relatedVideos: [],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: null
+      },
+      {
+        id: "ruck-06",
+        title: "ボールに働きかけていい条件",
+        // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
+        images: [
+          "/img/22.倒れている状態① (1).jpg",
+          "/img/22.倒れている状態① (2).jpg",
+        ],
+        explanation:
+          "ラグビーにおける「倒れている状態」とは、膝（片方でも）か腰が地面についた状態、あるいは地面に倒れた人の上に膝か腰がついた状態である。倒れている選手は攻守に関わらず、ボールを持ったり、取ったりしてはならない。",
+        // 関連動画（X・Instagram）※ない場合は [] にすれば枠ごと非表示になります
+        relatedVideos: [],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: null
+      },
     ] },
   { id: "advantage", title: "アドバンテージ", isPublished: false, lessons: [] },
   { id: "scrum", title: "スクラム", isPublished: false, lessons: [] },
