@@ -261,6 +261,51 @@ const STUDY_THEMES = [
         // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
         youtubeVideo: null
       },
+      {
+        id: "ruck-07",
+        title: "ラックでのオーバーによるターンオーバー(カウンターラック)",
+        // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
+        images: [
+          "/img/31.ラックのオフサイドライン② (1).jpg",
+          "/img/31.ラックのオフサイドライン② (2).jpg",
+          "/img/31.ラックのオフサイドライン② (3).jpg",
+        ],
+        explanation:
+          "ラック中は、各チーム最後尾のラック参加プレイヤーの足がオフサイドラインとなる。ディフェンス側がラックで相手を押せた場合、最後尾の足（オフサイドライン）が前に出るので、ボールを奪うことができる。",
+        // 関連動画（X・Instagram）※ない場合は [] にすれば枠ごと非表示になります
+        relatedVideos: [
+          {
+            platform: "x", // "x" または "instagram"
+            title: "カウンターラック特集",
+            url: "https://x.com/JekOfficial/status/1683649120643485696"
+          },
+        ],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: null
+      },
+      {
+        id: "ruck-08",
+        title: "タックルの成立条件とパイルアップ",
+        // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
+        images: [
+          "/img/35.タックル成立 (1).jpg",
+          "/img/35.タックル成立 (2).jpg",
+          "/img/35.タックル成立 (3).jpg",
+          "/img/35.タックル成立 (4).jpg",
+        ],
+        explanation:
+          "ラグビーにおける「倒れている状態」とは、膝（片方でも）か腰が地面についた状態、あるいは地面に倒れた人の上に膝か腰がついた状態である。倒れている選手は攻守に関わらず、ボールを持ったり、取ったりしてはならない。",
+        // 関連動画（X・Instagram）※ない場合は [] にすれば枠ごと非表示になります
+        relatedVideos: [
+          {
+            platform: "x", // "x" または "instagram"
+            title: "ボールキャリアーをつかまえて、倒さずにパイルアップにしたシーン",
+            url: "https://x.com/premrugby/status/1799018602940764332"
+          },
+        ],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: null
+      },
     ] },
   { id: "advantage", title: "アドバンテージ", isPublished: false, lessons: [] },
   { id: "scrum", title: "スクラム", isPublished: false, lessons: [] },
