@@ -1,6 +1,7 @@
 const beginnerData = [
   {
     id: "b01",
+    isFree: true,
     q: "ラグビーで許されていることは次のうちどれ？",
     choices: ["前に投げる", "前に蹴る", "持って走る"],
     ans: [1, 2],
@@ -10,6 +11,7 @@ const beginnerData = [
   },
   {
     id: "b02",
+    isFree: true,
     q: "トライはどうすればよい？",
     choices: [
       "ボールを蹴って、Hポールに入れる",
@@ -23,6 +25,7 @@ const beginnerData = [
   },
   {
     id: "b03",
+    isFree: true,
     q: "トライは何点入る？",
     choices: ["2点", "3点", "5点"],
     ans: [2],
@@ -31,6 +34,7 @@ const beginnerData = [
   },
   {
     id: "b04",
+    isFree: true,
     q: "ノックフォワード・スローフォワードになったときの再開方法は？",
     choices: ["スクラム", "ラインアウト", "キックオフ"],
     ans: [0],
@@ -39,6 +43,7 @@ const beginnerData = [
   },
   {
     id: "b05",
+    isFree: true,
     q: "ボールを持って走っている選手の前方にいる味方選手は、どのような状態か？",
     choices: ["オンサイド", "オフサイド", "アドバンテージ"],
     ans: [1],
@@ -47,6 +52,7 @@ const beginnerData = [
   },
   {
     id: "b06",
+    isFree: true,
     q: "ペナルティーキック（PK）をタッチに蹴り出した場合、再開のマイボールラインアウトを投げるのはどちらのチームか？",
     choices: ["キックを蹴ったチーム", "キックを蹴られたチーム"],
     ans: [0],
@@ -56,6 +62,7 @@ const beginnerData = [
   },
   {
     id: "b07",
+    isFree: true,
     q: "スクラムを組む際のレフリーのコール（掛け声）の正しい順番は？",
     choices: [
       "クラウチ → セット → バインド",
@@ -69,6 +76,7 @@ const beginnerData = [
   },
   {
     id: "b08",
+    isFree: true,
     q: "ドロップゴールが成功した場合の得点は何点か？",
     choices: ["2点", "3点", "5点"],
     ans: [1],
@@ -77,6 +85,7 @@ const beginnerData = [
   },
   {
     id: "b09",
+    isFree: true,
     q: "ボールを持っている人が倒され、そのボールを離せなかったときの反則名は？",
     choices: [
       "スチール",
@@ -91,6 +100,7 @@ const beginnerData = [
   },
   {
     id: "b10",
+    isFree: true,
     q: "ペナルティになったとき、レフリーはどんなシグナルをするか？",
     choices: [
       "手を垂直に上げる",
@@ -104,28 +114,3 @@ const beginnerData = [
     expImages: ["../img/28.レフリーシグナル① (2).jpg"]
   },
 ];
-
-// banner.js
-
-$(document).ready(function() {
-  // ★ ここに最新のAmazonアソシエイトリンクを入れます
-  const affiliateUrl = "https://link.amazon/A0dsCczIA";
-
-  // バナーのHTML（デザインやテキストを変えたい時もここをいじるだけで全ページに反映されます）
-  const bannerHTML = `
-    <div class="affiliate-banner">
-      <a href="${affiliateUrl}" target="_blank" rel="noopener noreferrer">
-        <div class="banner-content">
-          <div class="banner-text">
-            <span class="banner-title">J SPORTS でラグビー観戦 🏉</span>
-            <span class="banner-sub">ネーションズチャンピオンシップを応援しよう！</span>
-          </div>
-          <span class="banner-arrow">▶︎</span>
-        </div>
-      </a>
-    </div>
-  `;
-
-  // ページ内の id="banner-container" の場所にバナーを挿入する
-  $('#banner-container').html(bannerHTML);
-});

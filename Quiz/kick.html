@@ -24,9 +24,7 @@
 </header>
 
 <div class="container">
-  <!-- ① トップ画面 -->
   <div id="nav-screen" class="card">
-    <!-- 右上：一覧モード切替バー -->
     <div class="top-utility-bar">
       <span class="utility-hint">ONで問題一覧から1問ずつ解答できます</span>
       <label class="list-toggle-label" for="list-mode-toggle">
@@ -41,14 +39,14 @@
     </div>
 
     <div class="nav-row">
-      <button class="menu-btn mode-btn green free-highlight" data-mode="beginner">初級（無料公開中）</button>
+      <button class="menu-btn mode-btn green free-highlight" data-mode="beginner">初級</button>
     </div>
     
     <div class="nav-row">
       <button class="menu-btn" id="toggle-intermediate">中級 ▽</button>
       <div id="intermediate-wrapper">
         <div class="nav-grid-buttons">
-          <button class="menu-btn mode-btn free-highlight" data-mode="intermediate" data-tag="キック">中級: キック（無料）</button>
+          <button class="menu-btn mode-btn free-highlight" data-mode="intermediate" data-tag="キック">中級: キック</button>
           <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="ラック">中級: ラック</button>
           <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="スクラム">中級: スクラム</button>
           <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="ラインアウト">中級: ラインアウト</button>
@@ -70,7 +68,7 @@
 
     <div id="custom-settings">
       <div class="setting-group">
-        <label>出題数（通常モード時）:</label>
+        <label>出題数:</label>
         <select id="custom-count" class="custom-select">
           <option value="5">5問</option>
           <option value="10" selected>10問</option>
@@ -81,7 +79,9 @@
       <div class="setting-group">
         <label>対象カテゴリー（無料版は★お気に入りのみ利用可）:</label>
         <div class="tag-checkboxes">
-          <label class="tag-label" style="background:#fff9c4; border-color:#fbc02d;"><input type="checkbox" value="お気に入り" checked>★お気に入り</label>
+          <label class="tag-label" style="background:#fff9c4; border-color:#fbc02d;">
+            <input type="checkbox" value="お気に入り" checked>★お気に入り</label>
+          <label class="tag-label"><input type="checkbox" value="基本" checked />基本</label>
           <label class="tag-label"><input type="checkbox" value="キック">キック</label>
           <label class="tag-label"><input type="checkbox" value="ラック">ラック</label>
           <label class="tag-label"><input type="checkbox" value="スクラム">スクラム</label>
@@ -91,6 +91,7 @@
           <label class="tag-label"><input type="checkbox" value="トライエリア">トライエリア</label>
           <label class="tag-label"><input type="checkbox" value="タックル">タックル</label>
           <label class="tag-label"><input type="checkbox" value="モール">モール</label>
+          <label class="tag-label"><input type="checkbox" value="上級" checked />上級</label>
         </div>
       </div>
       <button class="start-custom-btn" id="start-custom-btn">出題開始</button>
@@ -174,6 +175,7 @@
 <script>
   // 無料版としてアプリを起動する指定
   window.APP_MODE = "free";
+  window.FREE_TAG = "キック";
 </script>
 <script src="banner.js"></script>
 <script src="beginner.js"></script>

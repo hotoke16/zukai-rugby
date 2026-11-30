@@ -476,6 +476,7 @@ const intermediateData = [
   // ==========================================
   {
     id: "l01",
+    isFree: true,
     q: "ラインアウトにおいて、ボールを投げ入れるスローワーの立ち位置で反則なのは次のうちどれか？",
     choices: [
       "両足ともにタッチラインの外側",
@@ -502,6 +503,7 @@ const intermediateData = [
   },
   {
     id: "l03",
+    isFree: true,
     q: "ラインアウトの参加人数はどう決まるか？",
     choices: [
       "アタック側が毎回決める",
@@ -528,6 +530,7 @@ const intermediateData = [
   },
   {
     id: "l05",
+    isFree: true,
     q: "ラインアウトの参加人数がディフェンス側が多い場合、どうなるか？",
     choices: [
       "プレー継続",
@@ -542,6 +545,7 @@ const intermediateData = [
   },
   {
     id: "l06",
+    isFree: true,
     q: "ラインアウトで、相手との距離を1ｍあけず、近づいているとどうなる？",
     choices: [
       "プレー継続",
@@ -556,6 +560,7 @@ const intermediateData = [
   },
   {
     id: "l07",
+    isFree: true,
     q: "ラインアウトでのスローが5mラインを超えなかった場合、どうなる？",
     choices: [
       "プレー継続",
@@ -584,6 +589,7 @@ const intermediateData = [
   },
   {
     id: "l09",
+    isFree: true,
     q: "ラインアウトで、ディフェンス側がジャンプせず、アタック側はスローをまっすぐ投げられなかったらどうなる？",
     choices: [
       "プレー継続",
@@ -598,6 +604,7 @@ const intermediateData = [
   },
   {
     id: "l10",
+    isFree: true,
     q: "ラインアウトで、ディフェンス側がジャンプをして争奪をし、アタック側はスローをまっすぐ投げられなかったらどうなる？",
     choices: [
       "プレー継続",

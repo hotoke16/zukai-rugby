@@ -1,8 +1,4 @@
 $(document).ready(function () {
-  // HTML側で指定されたモードを取得（'premium' または 'free'）
-  const appMode = window.APP_MODE || "free";
-  const isPremium = appMode === "premium";
-
   // 共通ストレージキー（無料版・有料版で完全共有し、IDで引き継ぐ）
   const STORAGE_KEYS = {
     FAVS: "zukai_rugby_quiz_favs",
@@ -23,10 +19,51 @@ $(document).ready(function () {
     ...(typeof advancedData !== "undefined" ? advancedData : []),
   ];
 
-  // 無料版の場合は isFree: true の問題のみを抽出対象にする
-  const availableDataPool = isPremium
-    ? rawAllData
-    : rawAllData.filter((q) => q.isFree === true);
+  // 有料版かどうかを判定
+  function isPremiumMode() {
+    return window.APP_MODE === "premium";
+  }
+
+  // 無料版で解放する中級テーマタグを取得（例："キック", "ラインアウト"）
+  function getFreeTag() {
+    return window.FREE_TAG || "";
+  }
+
+  // 無料版の場合、対象ボタンに自動で赤枠ハイライトと「（無料）」ラベルを付与
+  if (!isPremiumMode()) {
+    const freeTag = getFreeTag();
+    $('.mode-btn[data-mode="beginner"]').addClass("free-highlight");
+
+    if (freeTag) {
+      const $targetBtn = $(
+        `.mode-btn[data-mode="intermediate"][data-tag="${freeTag}"]`
+      );
+      $targetBtn.addClass("free-highlight");
+      if ($targetBtn.length && !$targetBtn.text().includes("無料")) {
+        $targetBtn.text(`${$targetBtn.text().trim()}`);
+      }
+    }
+  }
+
+  // 現在のページで利用可能な問題プールを取得
+  function getAvailableDataPool() {
+    if (isPremiumMode()) return rawAllData;
+
+    const freeTag = getFreeTag();
+    const bPool = (
+      typeof beginnerData !== "undefined" ? beginnerData : []
+    ).filter((q) => q.isFree === true);
+    const iPool = (
+      typeof intermediateData !== "undefined" ? intermediateData : []
+    ).filter(
+      (q) => q.isFree === true && freeTag && q.tags && q.tags.includes(freeTag)
+    );
+    const aPool = (
+      typeof advancedData !== "undefined" ? advancedData : []
+    ).filter((q) => q.isFree === true);
+
+    return [...bPool, ...iPool, ...aPool];
+  }
 
   /* ====================================
      ストレージ操作（お気に入り・メモ）
@@ -104,13 +141,16 @@ $(document).ready(function () {
   $(".mode-btn").on("click", function () {
     const mode = $(this).data("mode");
     const tag = $(this).data("tag");
+    const isPremium = isPremiumMode();
+    const freeTag = getFreeTag();
 
-    // 無料版のアクセス制限チェック（初級・中級キック・お気に入りのみ許可）
+    // 無料版のアクセス制限チェック（初級・お気に入り・指定された無料タグのみ許可）
     if (!isPremium) {
       const isAllowedFree =
         mode === "beginner" ||
         mode === "favorite" ||
-        (mode === "intermediate" && tag === "キック");
+        (mode === "intermediate" && freeTag && tag === freeTag);
+
       if (!isAllowedFree) {
         showPremiumAlert();
         return;
@@ -124,7 +164,7 @@ $(document).ready(function () {
 
     if (mode === "favorite") {
       const favs = getFavorites();
-      filteredData = availableDataPool.filter((q) => favs.includes(q.id));
+      filteredData = getAvailableDataPool().filter((q) => favs.includes(q.id));
       if (filteredData.length === 0) {
         alert(
           "お気に入りに登録された問題がありません。\n各問題の右上の「☆」をタップして登録してください！"
@@ -182,7 +222,7 @@ $(document).ready(function () {
     }
 
     // 無料版の場合は「お気に入り」のみ選択時だけ許可
-    if (!isPremium) {
+    if (!isPremiumMode()) {
       const onlyFavorite =
         selectedTags.length === 1 && selectedTags[0] === "お気に入り";
       if (!onlyFavorite) {
@@ -194,7 +234,7 @@ $(document).ready(function () {
     const favs = getFavorites();
     const isFavChecked = selectedTags.includes("お気に入り");
 
-    let customPool = availableDataPool.filter((q) => {
+    let customPool = getAvailableDataPool().filter((q) => {
       const matchTag =
         q.tags &&
         q.tags.some((t) => selectedTags.includes(t) && t !== "お気に入り");
@@ -352,7 +392,7 @@ $(document).ready(function () {
     }
   });
 
-  // 「回答する」ボタン（重複を削除し1つに統合）
+  // 「回答する」ボタン
   $("#submit-btn").on("click", function () {
     const qData = currentQuestions[currentIndex];
 
