@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // localStorage 保存用キー（クイズアプリと干渉しない専用キー）
+  // localStorage 保存用キー
   const STORAGE_KEYS = {
     FAVORITES: "zukai_study_favorites",
     COMPLETED: "zukai_study_completed",
@@ -94,11 +94,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // お気に入り一覧を開く
   document.getElementById("btn-open-favorites").addEventListener("click", () => {
     const allFavLessons = [];
-    STUDY_THEMES.forEach(theme => {
+    // ★変更：お気に入り一覧でも「テーマ番号-子テーマ番号（例：1-2）」を維持して格納
+    STUDY_THEMES.forEach((theme, tIdx) => {
       if (theme.isPublished && theme.lessons) {
-        theme.lessons.forEach(lesson => {
+        theme.lessons.forEach((lesson, lIdx) => {
           if (favorites.includes(lesson.id)) {
-            allFavLessons.push({ ...lesson, parentThemeTitle: theme.title });
+            allFavLessons.push({
+              ...lesson,
+              parentThemeTitle: theme.title,
+              numberLabel: `${tIdx + 1}-${lIdx + 1}`
+            });
           }
         });
       }
@@ -120,14 +125,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
   function renderSubthemes() {
     const theme = STUDY_THEMES[currentThemeIndex];
-    const numStr = String(currentThemeIndex + 1).padStart(2, "0");
+    const themeNum = currentThemeIndex + 1;
+    const numStr = String(themeNum).padStart(2, "0");
 
     document.getElementById("subtheme-header-number").textContent = `THEME ${numStr}`;
     document.getElementById("subtheme-header-title").textContent = theme.title;
 
-    currentLessonList = theme.lessons.map(l => ({
+    // ★変更：各子テーマに「テーマ番号-子テーマ番号（例：1-1, 2-3）」を付与
+    currentLessonList = theme.lessons.map((l, idx) => ({
       ...l,
-      parentThemeTitle: theme.title
+      parentThemeTitle: theme.title,
+      numberLabel: `${themeNum}-${idx + 1}`
     }));
 
     const doneCount = currentLessonList.filter(l => completed.includes(l.id)).length;
@@ -162,9 +170,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isFav) badgesHtml += `<span class="mini-badge fav">★ お気に入り</span>`;
       if (hasMemo) badgesHtml += `<span class="mini-badge memo">📝 メモあり</span>`;
 
+      // ★変更：「1-1. 人数」のようにテーマ番号-子テーマ番号で表示
       card.innerHTML = `
         <div class="subtheme-title-wrap">
-          <span class="subtheme-title">${idx + 1}. ${lesson.title}</span>
+          <span class="subtheme-title">${lesson.numberLabel}. ${lesson.title}</span>
           ${badgesHtml ? `<div class="subtheme-badges">${badgesHtml}</div>` : ""}
         </div>
         <span class="subtheme-arrow">›</span>
@@ -187,14 +196,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const lesson = currentLessonList[currentLessonIndex];
     currentSlideIndex = 0;
 
-    // ヘッダー情報
+    // ★変更：詳細画面のタイトルにも「1-1. 人数」を表示
     document.getElementById("lesson-theme-name").textContent = `テーマ：${lesson.parentThemeTitle}`;
-    document.getElementById("lesson-title").textContent = lesson.title;
+    document.getElementById("lesson-title").textContent = `${lesson.numberLabel}. ${lesson.title}`;
 
     updateHeaderActionButtons(lesson.id);
 
     // 画像カルーセル制御
-    renderCarousel(lesson.images || []);
+    renderCarousel(lesson.images || [], true);
 
     // 解説テキスト（改行を<br>に変換）
     const expEl = document.getElementById("lesson-explanation");
@@ -237,8 +246,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // カルーセル描画
-  function renderCarousel(images) {
+  // ★変更：カルーセル描画（フワッと切り替わるアニメーション付き）
+  function renderCarousel(images, withFade = true) {
     const wrapper = document.getElementById("carousel-wrapper");
     if (!images || images.length === 0) {
       wrapper.style.display = "none";
@@ -252,9 +261,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevArrow = document.getElementById("btn-slide-prev");
     const nextArrow = document.getElementById("btn-slide-next");
 
+    if (withFade) {
+      imgEl.classList.remove("is-fading");
+      void imgEl.offsetWidth; // ブラウザに再描画を認識させてアニメーションを毎回発火
+      imgEl.classList.add("is-fading");
+    }
+
     imgEl.src = images[currentSlideIndex];
 
-    // 1枚だけの場合は矢印とインジケーターを隠してスッキリさせる
+    // 1枚だけの場合は矢印とインジケーターを隠す
     if (images.length === 1) {
       prevArrow.style.display = "none";
       nextArrow.style.display = "none";
@@ -272,8 +287,9 @@ document.addEventListener("DOMContentLoaded", () => {
       dot.type = "button";
       dot.className = "carousel-dot" + (i === currentSlideIndex ? " active" : "");
       dot.addEventListener("click", () => {
+        if (currentSlideIndex === i) return;
         currentSlideIndex = i;
-        renderCarousel(images);
+        renderCarousel(images, true);
       });
       dotsEl.appendChild(dot);
     });
@@ -286,14 +302,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const images = currentLessonList[currentLessonIndex].images || [];
     if (images.length <= 1) return;
     currentSlideIndex = (currentSlideIndex - 1 + images.length) % images.length;
-    renderCarousel(images);
+    renderCarousel(images, true);
   });
 
   document.getElementById("btn-slide-next").addEventListener("click", () => {
     const images = currentLessonList[currentLessonIndex].images || [];
     if (images.length <= 1) return;
     currentSlideIndex = (currentSlideIndex + 1) % images.length;
-    renderCarousel(images);
+    renderCarousel(images, true);
   });
 
   let touchStartX = 0;
@@ -308,10 +324,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (images.length <= 1) return;
     if (diffX > 40) {
       currentSlideIndex = (currentSlideIndex - 1 + images.length) % images.length;
-      renderCarousel(images);
+      renderCarousel(images, true);
     } else if (diffX < -40) {
       currentSlideIndex = (currentSlideIndex + 1) % images.length;
-      renderCarousel(images);
+      renderCarousel(images, true);
     }
   }, { passive: true });
 
