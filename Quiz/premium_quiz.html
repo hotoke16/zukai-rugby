@@ -15,7 +15,18 @@
     </header>
 
     <div class="container">
+      <!-- ① トップ画面 -->
       <div id="nav-screen" class="card">
+        <!-- 右上：一覧モード切替バー -->
+        <div class="top-utility-bar">
+          <span class="utility-hint">ONにすると問題一覧から1問ずつ解答できます</span>
+          <label class="list-toggle-label" for="list-mode-toggle">
+            <input type="checkbox" id="list-mode-toggle" />
+            <span class="toggle-text">📋 一覧表示</span>
+            <span id="list-mode-badge" class="toggle-badge">OFF</span>
+          </label>
+        </div>
+
         <div class="nav-row">
           <button class="menu-btn mode-btn fav-mode-btn" data-mode="favorite">
             ★ お気に入りクイズ
@@ -37,10 +48,10 @@
               <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="スクラム">中級:スクラム</button>
               <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="ラインアウト">中級:ラインアウト</button>
               <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="オフサイド">中級:オフサイド</button>
-              <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="タッチライン"> 中級:タッチライン</button>
+              <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="タッチライン">中級:タッチライン</button>
               <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="トライエリア">中級:トライエリア</button>
-              <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="タックル"> 中級:タックル</button>
-              <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="モール"> 中級:モール</button>
+              <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="タックル">中級:タックル</button>
+              <button class="menu-btn mode-btn" data-mode="intermediate" data-tag="モール">中級:モール</button>
             </div>
           </div>
         </div>
@@ -59,7 +70,7 @@
 
         <div id="custom-settings">
           <div class="setting-group">
-            <label>出題数:</label>
+            <label>出題数（通常モード時）:</label>
             <select id="custom-count" class="custom-select">
               <option value="5">5問</option>
               <option value="10" selected>10問</option>
@@ -70,35 +81,51 @@
           <div class="setting-group">
             <label>対象カテゴリー（複数選択可）:</label>
             <div class="tag-checkboxes">
-              <label
-                class="tag-label"
-                style="background: #fff9c4; border-color: #fbc02d"
-                ><input type="checkbox" value="お気に入り" />★お気に入り</label
-              >
-              <label class="tag-label"
-                ><input type="checkbox" value="キック" checked />キック</label
-              >
-              <label class="tag-label"
-                ><input type="checkbox" value="ラック" checked />ラック</label
-              >
-              <label class="tag-label"><input type="checkbox" value="スクラム" checked/>スクラム</label>
-              <label class="tag-label"><input type="checkbox" value="ラインアウト" checked/>ラインアウト</label>
-              <label class="tag-label"><input type="checkbox" value="オフサイド" checked/>オフサイド</label>
-              <label class="tag-label"><input type="checkbox" value="タッチライン" checked/>タッチライン</label>
-              <label class="tag-label"><input type="checkbox" value="トライエリア" checked/>トライエリア</label>
-              <label class="tag-label"><input type="checkbox" value="タックル" checked/>タックル</label>
-              <label class="tag-label"><input type="checkbox" value="モール" checked/>モール</label>
+              <label class="tag-label" style="background: #fff9c4; border-color: #fbc02d">
+                <input type="checkbox" value="お気に入り" />★お気に入り
+              </label>
+              <label class="tag-label"><input type="checkbox" value="基本" checked />基本</label>
+              <label class="tag-label"><input type="checkbox" value="キック" checked />キック</label>
+              <label class="tag-label"><input type="checkbox" value="ラック" checked />ラック</label>
+              <label class="tag-label"><input type="checkbox" value="スクラム" checked />スクラム</label>
+              <label class="tag-label"><input type="checkbox" value="ラインアウト" checked />ラインアウト</label>
+              <label class="tag-label"><input type="checkbox" value="オフサイド" checked />オフサイド</label>
+              <label class="tag-label"><input type="checkbox" value="タッチライン" checked />タッチライン</label>
+              <label class="tag-label"><input type="checkbox" value="トライエリア" checked />トライエリア</label>
+              <label class="tag-label"><input type="checkbox" value="タックル" checked />タックル</label>
+              <label class="tag-label"><input type="checkbox" value="モール" checked />モール</label>
+              <label class="tag-label"><input type="checkbox" value="上級" checked />上級</label>
             </div>
           </div>
           <button class="start-custom-btn" id="start-custom-btn">
             出題開始
           </button>
         </div>
+        <!-- リニューアルに伴うお詫びとお知らせ -->
+        <div class="renewal-notice">
+          <strong>【アプリリニューアルのお知らせ】</strong><br>
+          システム刷新（一覧表示機能の追加等）に伴い、過去の「お気に入り」「学習メモ」の保存データがリセットされております。ご不便をおかけし申し訳ございません。<br>
+          ※今回よりシステムが統一されたため、今後記録したメモ・お気に入りはブラウザを変更しない限りそのまま引き継がれます。
+        </div>
       </div>
 
+      <!-- ② 問題一覧画面（一覧モードON時） -->
+      <div id="list-screen" class="card" style="display: none;">
+        <div class="list-header">
+          <h2 id="list-category-title" class="list-title">【カテゴリー】</h2>
+          <span id="list-count-label" class="list-count">全 0 問</span>
+        </div>
+        <p class="list-desc">解きたい問題をタップすると1問ずつ解答できます。</p>
+        <div id="question-list-container" class="q-list-container"></div>
+        <button type="button" id="btn-list-to-top" class="menu-btn" style="margin-top: 20px;">
+          ← トップに戻る
+        </button>
+      </div>
+
+      <!-- ③ クイズ出題画面 -->
       <div id="quiz-screen" class="card">
         <div class="q-header">
-          第 <span id="q-num">1</span> 問
+          <span id="q-num-wrap">第 <span id="q-num">1</span> 問</span>
           <span id="q-category-label" class="q-cat"></span>
           <span id="fav-btn" class="fav-icon">☆</span>
         </div>
@@ -108,40 +135,33 @@
 
         <div id="feedback-area" style="display: none">
           <div class="judge-text" id="judge-text"></div>
-          
-        <div id="exp-image-area" style="display: none; text-align: center; margin: 15px 0;">
-        <!-- 複数の画像が縦に並ぶ際、すき間（gap）が自動で15px空くように設定 -->
-          <div id="exp-image-container" style="display: flex; flex-direction: column; gap: 15px;">
-          <!-- ここにJavaScriptが自動で画像タグを挿入します -->
-        </div>
-      </div>
-          
+
+          <div id="exp-image-area" style="display: none; text-align: center; margin: 15px 0;">
+            <div id="exp-image-container" style="display: flex; flex-direction: column; gap: 15px;"></div>
+          </div>
+
           <div class="exp-text" id="exp-text"></div>
 
-          <!-- ★ここから新規追加：学習メモエリア -->
+          <!-- 学習メモエリア -->
           <div class="memo-area">
-            <label for="q-memo" style="font-weight: bold; color: #555">📝 自分の学習メモ</label>
+            <label for="q-memo" style="font-weight: bold; color: #555">📝 自分の学習メモ（自動保存）</label>
             <textarea id="q-memo" placeholder="この問題の覚え方や反省点をメモしよう..."></textarea>
             <button id="save-memo-btn" class="menu-btn" style="padding: 6px 12px; margin-top: 5px; font-size: 0.9rem">
               メモを保存
             </button>
-            <span
-              id="memo-saved-msg"
-              style="
-                color: #4caf50;
-                font-size: 0.8rem;
-                display: none;
-                margin-left: 10px;
-              "
-              >保存しました！</span
-            >
+            <span id="memo-saved-msg" style="color: #4caf50; font-size: 0.8rem; display: none; margin-left: 10px;">
+              保存しました！
+            </span>
           </div>
-          <!-- ★ここまで追加 -->
 
           <button id="next-btn" class="action-btn">次の問題へ</button>
+          <button id="back-to-list-after-q-btn" class="action-btn" style="display: none; background-color: var(--primary-navy); color: #fff;">
+            ← 問題一覧へ戻る
+          </button>
         </div>
       </div>
 
+      <!-- ④ 結果画面 -->
       <div id="result-screen" class="card">
         <div class="score-text" id="result-score"></div>
         <div class="message-text" id="result-msg"></div>
@@ -150,6 +170,25 @@
         </button>
       </div>
     </div>
+
+    <script>
+      window.APP_MODE = "premium";
+      // // 1. 今月のアクセストークン（毎月ここを書き換えます）
+      // const currentToken = "rugby-november";
+      // const params = new URLSearchParams(window.location.search);
+      // const userToken = params.get("token");
+
+      // if (!userToken) {
+      //   alert("会員限定コンテンツです。最新のnote記事のリンクからアクセスしてください。");
+      //   window.location.href = "ruck.html";
+      // } else if (userToken !== currentToken) {
+      //   alert("アクセスキーの期限が切れています。最新のnote記事のリンクからアクセスしてください。");
+      //   window.location.href = "ruck.html";
+      // }
+
+      // // 有料版としてアプリを起動する指定
+      // window.APP_MODE = "premium";
+    </script>
 
     <script src="beginner.js"></script>
     <script src="intermediate.js"></script>
@@ -162,63 +201,31 @@
           $("#custom-settings").slideToggle(200);
         });
 
-        // 中級メニューのアコーディオン（スマホ表示時のみ動作）
         $("#toggle-intermediate").on("click", function () {
           const $btn = $(this);
-
           $("#intermediate-wrapper").slideToggle(200, function () {
-            // スライド完了後にテキストを切り替える
             if ($("#intermediate-wrapper").is(":visible")) {
-              $btn.text("中級 ×");
-              $btn.css({
+              $btn.text("中級 ×").css({
                 "background-color": "#e3f2fd",
                 "border-color": "#1565c0",
-              }); // 開いた時の色
+              });
             } else {
-              $btn.text("中級 ▽");
-              $btn.css({
+              $btn.text("中級 ▽").css({
                 "background-color": "#ffffff",
                 "border-color": "#e0e0e0",
-              }); // 閉じた時の色
+              });
             }
           });
         });
 
-        // 画面サイズを変更した時のレイアウト崩れ防止
         $(window).on("resize", function () {
           if ($(window).width() > 500) {
-            // PC・タブレットサイズに戻ったら強制的に表示
             $("#intermediate-wrapper").show();
-          } else {
-            // スマホサイズになった時、ボタンが「▽」なら非表示にする
-            if ($("#toggle-intermediate").text().includes("▽")) {
-              $("#intermediate-wrapper").hide();
-            }
+          } else if ($("#toggle-intermediate").text().includes("▽")) {
+            $("#intermediate-wrapper").hide();
           }
         });
       });
-      // 1. 今月のアクセストークン（毎月ここを書き換えます）
-      const currentToken = "rugby-november";
-
-      // 2. URLから「?token=〇〇」の部分を取得
-      const params = new URLSearchParams(window.location.search);
-      const userToken = params.get("token");
-
-      // 3. トークンの判定
-      if (!userToken) {
-        // パターンA：トークンが全く無い（ただのURLでアクセスしてきた）場合
-        alert(
-          "会員限定コンテンツです。最新のnote記事のリンクからアクセスしてください。",
-        );
-        window.location.href = "ruck.html"; // 無料版へ強制移動
-      } else if (userToken !== currentToken) {
-        // パターンB：トークンが古い（先月のURLなどでアクセスしてきた）場合
-        alert(
-          "アクセスキーの期限が切れています。最新のnote記事のリンクからアクセスしてください。",
-        );
-        window.location.href = "ruck.html"; // 無料版へ強制移動
-      }
-      // トークンが一致した場合は何もせず、そのままページを表示します
     </script>
   </body>
 </html>
