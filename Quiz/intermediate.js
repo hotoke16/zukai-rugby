@@ -1065,6 +1065,7 @@ const intermediateData = [
   },
   {
     id: "m01",
+    isFree: true,
     q: "モールの成立条件は？",
     choices: [
       "ボールキャリア―が立った状態でディフェンスにつかまったら",
@@ -1078,6 +1079,7 @@ const intermediateData = [
   },
   {
     id: "m02",
+    isFree: true,
     q: "モールが成立するとディフェンスのオフサイドラインはどこになる？",
     choices: [
       "アタック側のモール参加プレイヤー最後尾の足",
@@ -1090,6 +1092,7 @@ const intermediateData = [
   },
   {
     id: "m03",
+    isFree: true,
     q: "モールが成立する前に、アタック側はボールを後ろに回した。どうなる？",
     choices: [
       "プレー継続",
@@ -1116,6 +1119,7 @@ const intermediateData = [
   },
   {
     id: "m05",
+    isFree: true,
     q: "モールが成立する前に、ディフェンス側は密集のかたまりを引き倒した。どうなる？",
     choices: [
       "プレー継続",
@@ -1129,6 +1133,7 @@ const intermediateData = [
   },
   {
     id: "m06",
+    isFree: true,
     q: "モールが成立した後に、アタック側の最後尾のプレイヤーがモールから肩をちょっとだけ外したが、すぐに付け直した。どうなる？",
     choices: [
       "プレー継続",
@@ -1142,6 +1147,7 @@ const intermediateData = [
   },
   {
     id: "m07",
+    isFree: true,
     q: "モールが成立した後に、アタック側が自立できず、モールが崩れてしまった。どうなる？",
     choices: [
       "プレー継続",
@@ -1188,6 +1194,7 @@ const intermediateData = [
   },
   {
     id: "m11",
+    isFree: true,
     q: "モールが１度止まった後、アタック側が再び前進した。どうなる？",
     choices: [
       "プレー継続",
