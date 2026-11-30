@@ -218,6 +218,7 @@ const intermediateData = [
   // ==========================================
   {
     id: "r01",
+    isFree: true,
     q: "ラックの成立条件は？",
     choices: [
       "タックルが起きたら",
@@ -231,6 +232,7 @@ const intermediateData = [
   },
   {
     id: "r02",
+    isFree: true,
     q: "ラック成立後、手を使っていいか？",
     choices: ["使ってもよい", "使ってはならない"],
     ans: [1],
@@ -240,6 +242,7 @@ const intermediateData = [
   },
   {
     id: "r03",
+    isFree: true,
     q: "倒されたボールキャリアーがボールを離すことができなかったときの反則名は？",
     choices: [
       "オフザゲート",
@@ -255,6 +258,7 @@ const intermediateData = [
   },
   {
     id: "r04",
+    isFree: true,
     q: "倒れながらオーバーやスチールをしたときの反則名は？",
     choices: [
       "オフザゲート",
@@ -299,6 +303,7 @@ const intermediateData = [
   },
   {
     id: "r07",
+    isFree: true,
     q: "タックラーがボールキャリアーを倒した後も、離さずに捕まえ続けてしまう反則名は？",
     choices: [
       "オフザゲート",
@@ -356,6 +361,7 @@ const intermediateData = [
   },
   {
     id: "r12",
+    isFree: true,
     q: "ワンサイドラックのとき、手を使っていいか？",
     choices: [
       "使ってもよい",
@@ -371,6 +377,7 @@ const intermediateData = [
   // ==========================================
   {
     id: "s01",
+    isFree: true,
     q: "スクラムでのオフサイドライン（スクラムハーフ以外）は？",
     choices: [
       "DFのみ最後尾の足から5m後方",
@@ -489,6 +496,7 @@ const intermediateData = [
   },
   {
     id: "l02",
+    isFree: true,
     q: "ラインアウトに参加しないプレイヤーのオフサイドラインは？",
     choices: [
       "DFのみマークオブタッチ（中心線）から5ｍ後方",
@@ -623,6 +631,7 @@ const intermediateData = [
   // ==========================================
   {
     id: "o01",
+    isFree: true,
     q: "オフサイドラインより後方に立ちながら、手や頭がラインの面より前方にある場合、どうなる？",
     choices: ["プレー継続", "オフサイドの反則"],
     ans: [1],
@@ -649,6 +658,7 @@ const intermediateData = [
   },
   {
     id: "o04",
+    isFree: true,
     q: "キッカーより前にいるキッカーの味方プレイヤーがオンサイドになる条件は？",
     choices: [
       "オンサイドの位置にいる味方プレイヤーに追い越される",
@@ -670,6 +680,7 @@ const intermediateData = [
   },
   {
     id: "o06",
+    isFree: true,
     q: "ラックのオフサイドラインより前方にいてしまった場合、オフサイドとして反則になるか？",
     choices: [
       "即オフサイドになる",
@@ -749,6 +760,7 @@ const intermediateData = [
   },
   {
     id: "tc07",
+    isFree: true,
     q: "タッチに出たボールをアタック側がクイックスローをしようとして、ディフェンス側がそのパスコースをふさいだ場合、どうなる？",
     choices: [
       "プレー継続（クイックスローがなければ、そのままラインアウト）",
@@ -761,6 +773,7 @@ const intermediateData = [
   },
   {
     id: "tc09",
+    isFree: true,
     q: "タッチに出されたプレイヤーが、タッチに出した側にボールをすぐに渡さず、クイックスローをしようとするのを結果的に阻止した場合、どうなる？",
     choices: [
       "クイックスローは認められず、そのままラインアウト",
@@ -773,6 +786,7 @@ const intermediateData = [
   },
   {
     id: "tc10",
+    isFree: true,
     q: "タッチに出たボールがグラウンド外のベンチに当たった場合、クイックスローは認められる？",
     choices: [
       "クイックスローは認められる",
@@ -784,6 +798,7 @@ const intermediateData = [
   },
   {
     id: "tc11",
+    isFree: true,
     q: "クイックスローが認められず、相手ボールになってしまうのは次のうちどれ？",
     choices: [
       "5mラインを超えずにスローした",
@@ -796,6 +811,7 @@ const intermediateData = [
   },
   {
     id: "tc12",
+    isFree: true,
     q: "クイックスローが認められず、あらためてラインアウトでの再開になるのは次のうちどれ？",
     choices: [
       "足をグラウンド内に入れてスローした",
@@ -809,6 +825,7 @@ const intermediateData = [
 
   {
     id: "tk01",
+    isFree: true,
     q: "タックルの成立条件は？",
     choices: [
       "ボールキャリアーをタックラーがつかまえたら",
@@ -821,6 +838,7 @@ const intermediateData = [
   },
   {
     id: "tk02",
+    isFree: true,
     q: "ハイタックルになる基準の高さは？",
     choices: ["腰より上", "胸より上", "肩より上"],
     ans: [1],
@@ -855,6 +873,7 @@ const intermediateData = [
   },
   {
     id: "tk05",
+    isFree: true,
     q: "ボールキャリアーをつかまえて、倒さずにかかえこみ、ボールが出ない状態になったらどうなる？",
     choices: [
       "ボールを持っていたチームのスクラムで再開",
@@ -916,6 +935,7 @@ const intermediateData = [
   },
   {
     id: "tk10",
+    isFree: true,
     q: "空中にいるプレイヤーに対してタックルをした場合、どうなる？",
     choices: [
       "プレー継続",
@@ -928,6 +948,7 @@ const intermediateData = [
   },
   {
     id: "tk11",
+    isFree: true,
     q: "タックルが成立すると、発生するルールは？",
     choices: [
       "アタック側はボールを離す",
@@ -952,6 +973,7 @@ const intermediateData = [
   // ==========================================
   {
     id: "tr01",
+    isFree: true,
     q: "アタック側のプレイヤーがトライエリアにボールを持ちこんでからノックフォワードをした場合、どうなる？",
     choices: [
       "トライライン後方5mからスクラムで再開",
@@ -965,6 +987,7 @@ const intermediateData = [
   },
   {
     id: "tr02",
+    isFree: true,
     q: "アタック側のプレイヤーがトライエリアにボールを持ちこんで、ディフェンス側のプレイヤーによって、ボールを置けなった場合、どうなる？",
     choices: [
       "トライライン後方5mからスクラムで再開",
@@ -978,6 +1001,7 @@ const intermediateData = [
   },
   {
     id: "tr03",
+    isFree: true,
     q: "アタック側のプレイヤーがトライエリアにボールを持ちこんで、ディフェンス側のプレイヤーのタックルなどによって、ボールを置けずデッドになった場合、どうなる？",
     choices: [
       "トライライン後方5mからスクラムで再開",
@@ -991,6 +1015,7 @@ const intermediateData = [
   },
   {
     id: "tr04",
+    isFree: true,
     q: "アタック側のプレイヤーがキックをしてボールがトライエリアに入り、ディフェンス側がグラウンディングした場合、どうなる？",
     choices: [
       "トライライン後方5mからスクラムで再開",
@@ -1004,6 +1029,7 @@ const intermediateData = [
   },
   {
     id: "tr05",
+    isFree: true,
     q: "アタック側のプレイヤーがキックをしてボールがトライエリアに入り、ディフェンス側がキックをしてデッドにした場合、どうなる？",
     choices: [
       "トライライン後方5mからスクラムで再開",

@@ -13,7 +13,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-  
     gtag('config', 'G-7FBVVCHYGY');
   </script>
 </head>
@@ -24,10 +23,17 @@
   <span class="header-sub">(タップでトップへ戻る)</span>
 </header>
 
-<div id="banner-container"></div>
-
 <div class="container">
   <div id="nav-screen" class="card">
+    <div class="top-utility-bar">
+      <span class="utility-hint">ONで問題一覧から1問ずつ解答できます</span>
+      <label class="list-toggle-label" for="list-mode-toggle">
+        <input type="checkbox" id="list-mode-toggle" />
+        <span class="toggle-text">📋 一覧表示</span>
+        <span id="list-mode-badge" class="toggle-badge">OFF</span>
+      </label>
+    </div>
+
     <div class="nav-row">
       <button class="menu-btn mode-btn fav-mode-btn" data-mode="favorite">★ お気に入りクイズ</button>
     </div>
@@ -73,7 +79,9 @@
       <div class="setting-group">
         <label>対象カテゴリー（複数選択可）:</label>
         <div class="tag-checkboxes">
-          <label class="tag-label" style="background:#fff9c4; border-color:#fbc02d;"><input type="checkbox" value="お気に入り">★お気に入り</label>
+          <label class="tag-label" style="background:#fff9c4; border-color:#fbc02d;">
+            <input type="checkbox" value="お気に入り">★お気に入り</label>
+          <label class="tag-label"><input type="checkbox" value="基本" checked />基本</label>
           <label class="tag-label"><input type="checkbox" value="キック" checked>キック</label>
           <label class="tag-label"><input type="checkbox" value="ラック" checked>ラック</label>
           <label class="tag-label"><input type="checkbox" value="スクラム" checked>スクラム</label>
@@ -83,6 +91,7 @@
           <label class="tag-label"><input type="checkbox" value="トライエリア" checked>トライエリア</label>
           <label class="tag-label"><input type="checkbox" value="タックル" checked>タックル</label>
           <label class="tag-label"><input type="checkbox" value="モール" checked>モール</label>
+          <label class="tag-label"><input type="checkbox" value="上級" checked />上級</label>
         </div>
       </div>
       <button class="start-custom-btn" id="start-custom-btn">出題開始</button>
@@ -90,15 +99,35 @@
 
     <div id="premium-alert" class="premium-alert" style="display:none; margin-top:20px; padding:16px; background-color:#fff3cd; border-left:6px solid #ffc107; border-radius:8px; font-weight:bold; color:#856404; text-align:center; box-shadow:0 4px 6px rgba(0,0,0,0.05);">
       🔒 完全版の利用は「図解ラグビーラボ」から！<br>
-      <a href="https://note.com/zukai_rugby/n/ne4d226a3bf9a" style="display:block; margin-top:12px; padding:10px; background:#1565c0; color:#fff; border-radius:6px; text-decoration:none; font-size:1rem;">詳細を見る
-</a>
+      <a href="https://note.com/zukai_rugby/n/ne4d226a3bf9a" style="display:block; margin-top:12px; padding:10px; background:#1565c0; color:#fff; border-radius:6px; text-decoration:none; font-size:1rem;">詳細を見る</a>
     </div>
 
+    <!-- リニューアルに伴うお詫びとお知らせ -->
+    <div class="renewal-notice">
+      <strong>【アプリリニューアルのお知らせ】</strong><br>
+      システム刷新に伴い、過去の「お気に入り」「学習メモ」の保存データがリセットされております。ご不便をおかけし申し訳ございません。<br>
+      ※今回よりシステムが統一されたため、無料版で記録したメモ・お気に入りは、完全版へ移行後もそのまま引き継がれます。
+    </div>
   </div>
 
+  <!-- ② 問題一覧画面（一覧モードON時） -->
+  <div id="list-screen" class="card" style="display: none;">
+    <div class="list-header">
+      <h2 id="list-category-title" class="list-title">【カテゴリー】</h2>
+      <span id="list-count-label" class="list-count">全 0 問</span>
+    </div>
+    <p class="list-desc">解きたい問題をタップすると1問ずつ解答できます。</p>
+    <div id="question-list-container" class="q-list-container"></div>
+    <button type="button" id="btn-list-to-top" class="menu-btn" style="margin-top: 20px;">
+      ← トップに戻る
+    </button>
+  </div>
+
+  <!-- ③ クイズ出題画面 -->
   <div id="quiz-screen" class="card">
     <div class="q-header">
-      第 <span id="q-num">1</span> 問 <span id="q-category-label" class="q-cat"></span>
+      <span id="q-num-wrap">第 <span id="q-num">1</span> 問</span>
+      <span id="q-category-label" class="q-cat"></span>
       <span id="fav-btn" class="fav-icon">☆</span>
     </div>
     <div class="q-text" id="q-text"></div>
@@ -107,34 +136,35 @@
 
     <div id="feedback-area" style="display: none;">
       <div class="judge-text" id="judge-text"></div>
+
+      <!-- 無料版用：ぼかし画像エリア -->
       <div id="exp-image-area" style="display: none; text-align: center; margin: 15px 0; position: relative;">
         <a href="https://note.com/zukai_rugby/n/ne4d226a3bf9a" target="_blank" rel="noopener" style="display: block; text-decoration: none;">
-          
-          <!-- 画像を格納するコンテナ全体にぼかし（blur）をかける -->
-          <div id="exp-image-container" style="display: flex; flex-direction: column; gap: 15px; filter: blur(10px);">
-             <!-- ここにJavaScriptが自動で画像タグを挿入します -->
-          </div>
-          
+          <div id="exp-image-container" style="display: flex; flex-direction: column; gap: 15px; filter: blur(10px);"></div>
           <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.7); color: #ffffff; padding: 12px 15px; border-radius: 6px; font-weight: bold; width: 85%; box-sizing: border-box; font-size: 0.95rem;">
-            🔒完全版の利用は「図解ラグビーラボ」から！<br>
+            🔒完全版の利用は「図解ラグビーラボ」から！
           </div>
         </a>
       </div>
+
       <div class="exp-text" id="exp-text"></div>
       
-      <!-- ★ここから新規追加：学習メモエリア -->
+      <!-- 学習メモエリア（IDで有料版へ引き継ぎ可能） -->
       <div class="memo-area">
-        <label for="q-memo" style="font-weight:bold; color:#555;">📝 自分の学習メモ</label>
+        <label for="q-memo" style="font-weight:bold; color:#555;">📝 自分の学習メモ（完全版にも引き継がれます）</label>
         <textarea id="q-memo" placeholder="この問題の覚え方や反省点をメモしよう..."></textarea>
         <button id="save-memo-btn" class="menu-btn" style="padding: 6px 12px; margin-top: 5px; font-size: 0.9rem;">メモを保存</button>
         <span id="memo-saved-msg" style="color: #4caf50; font-size: 0.8rem; display: none; margin-left: 10px;">保存しました！</span>
       </div>
-      <!-- ★ここまで追加 -->
 
       <button id="next-btn" class="action-btn">次の問題へ</button>
+      <button id="back-to-list-after-q-btn" class="action-btn" style="display: none; background-color: var(--primary-green); color: #fff;">
+        ← 問題一覧へ戻る
+      </button>
     </div>
   </div>
 
+  <!-- ④ 結果画面 -->
   <div id="result-screen" class="card">
     <div class="score-text" id="result-score"></div>
     <div class="message-text" id="result-msg"></div>
@@ -142,30 +172,22 @@
   </div>
 </div>
 
-<footer class="site-footer">
-  <div class="footer-links">
-    <a href="https://www.zukai-rugby.com/">Webサイト</a>
-    <span class="divider">|</span>
-    <a href="https://note.com/zukai_rugby/membership/join" target="_blank" rel="noopener">note</a>
-  </div>
-
-  <p class="amazon-disclaimer">
-    Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。
-  </p>
-
-  <p class="copyright">
-    &copy; 2026 図解ラグビー All Rights Reserved.
-  </p>
-</footer>
-
+<script>
+  // 無料版としてアプリを起動する指定
+  window.APP_MODE = "free";
+  window.FREE_TAG = "タッチライン";
+</script>
+<script src="banner.js"></script>
 <script src="beginner.js"></script>
 <script src="intermediate.js"></script>
 <script src="advanced.js"></script>
-
-<script src="quick_throw-free.js"></script>
+<script src="custom.js"></script>
 
 <script>
   $(document).ready(function() {
+    $('#toggle-custom-btn').on('click', function() {
+      $('#custom-settings').slideToggle(200);
+    });
     $('#toggle-intermediate').on('click', function() {
       const $btn = $(this);
       $('#intermediate-wrapper').slideToggle(200, function() {
