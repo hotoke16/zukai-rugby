@@ -390,10 +390,102 @@ const STUDY_THEMES = [
         }
       },
     ] },
-  { id: "scrum", title: "スクラム", isPublished: false, lessons: [] },
-  { id: "lineout", title: "ラインアウト", isPublished: false, lessons: [] },
-  { id: "kickoff", title: "キックオフ", isPublished: false, lessons: [] },
-  { id: "inplay-kick", title: "インプレーキック", isPublished: false, lessons: [] },
+  { id: "scrum",
+    title: "スクラム", 
+    isPublished: true, 
+    lessons: [
+      {
+      id: "scrum01",
+      title: "スクラムのかけ声",
+      images: [
+        "/img/25.スクラム (1).JPG",
+        "/img/25.スクラム (2).JPG",
+        "/img/25.スクラム (3).JPG",
+      ],
+      explanation:"スクラムを組むときの掛け声は「クラウチ・バインド・セット」。\n立っている状態から、「クラウチ」でお互いに構えて姿勢を作り、「バインド」で相手の肩をつかみ、「セット」で相手に当たって組み合う。" ,
+      relatedVideos: [],
+      youtubeVideo:null
+      },
+      {
+      id: "scrum02",
+      title: "スクラム時のオフサイドライン",
+      images: [
+        "/img/26.スクラム時のオフサイドライン (1).jpg",
+        "/img/26.スクラム時のオフサイドライン (2).jpg",
+        "/img/26.スクラム時のオフサイドライン (3).jpg",
+      ],
+      explanation:"スクラム時のオフサイドラインは攻守ともにスクラム最後尾のナンバーエイトの足から5m後方になる。ディフェンス側のスクラムハーフのオフサイドラインは、ボール投入側（付近）であればスクラムのセンターライン、もしくは味方ナンバーエイトの足になる。" ,
+      relatedVideos: [
+        {
+          platform: "x", // "x" または "instagram"
+          title: "オーストラリアのハーフのディフェンスのポジションによって、ディフェンスが成功した例",
+          url: "https://x.com/JekOfficial/status/1968225127637950719"
+        },
+      ],
+      youtubeVideo:null
+      },
+    ]
+  },
+  { id: "lineout",
+    title: "ラインアウト",
+    isPublished: true,
+    lessons: [
+      {
+      id: "lineout01",
+      title: "ラインアウトの人数",
+      images: [
+        "/img/34.ラインアウト人数 (1).jpg",
+        "/img/34.ラインアウト人数 (2).jpg",
+        "/img/34.ラインアウト人数 (3).jpg",
+      ],
+      explanation: "ラインアウトの参加人数はアタック側が自由に決めて良い（最低2人から）。ディフェンス側はアタック側が決めた人数以下にしなければならない。ディフェンス側が多く参加した場合、反則となりフリーキックが与えられる。",
+      relatedVideos: [],
+      youtubeVideo:null
+    }
+    ]
+  },
+  { id: "kickoff",
+    title: "キックオフ",
+    isPublished: true,
+    lessons: [
+      {
+      id: "kickoff01",
+      title: "キックオフの基本",
+      images: [
+        "/img/18.キックオフ (1).JPG",
+        "/img/18.キックオフ (2).JPG",
+        "/img/18.キックオフ (3).JPG",
+      ],
+      explanation: "試合（トライ後）はキックオフでスタートする。ハーフウェイライン上か後方から10mラインを超えるようにキックしなければならないが、10mラインギリギリに落とせば、ボールを確保しやすい。ボールを一度地面に落として蹴るドロップキックで行われる。",
+      relatedVideos: [],
+      youtubeVideo:{
+        title: "意外と知らないキックオフのルールとは？バリエーションについても3つに分けて図解で解説！",
+        url: "https://youtu.be/30SxcLFYpn4"
+      }
+    }
+    ]
+  },
+  { id: "inplay-kick",
+    title: "インプレーキック",
+    isPublished: true,
+    lessons: [
+      {
+      id: "inplay-kick01",
+      title: "キックの出し方",
+      images: [
+        "/img/10.キックの出し方 (1).JPG",
+        "/img/10.キックの出し方 (2).JPG",
+        "/img/10.キックの出し方 (3).JPG",
+        "/img/10.キックの出し方 (4).JPG",
+        "/img/11.キックの出し方 (1).JPG",
+        "/img/11.キックの出し方 (2).JPG",
+    ] ,
+      explanation: "キックをした場所が自陣22mライン内側・22mライン外側とでキックの出し方、出した後のラインアウト場所が変わる。\nペナルティキックの場合はどのエリアでもノーバウンドで自由にタッチに出せる。\n自陣から敵陣22mライン内側にワンバウンドで蹴り出すと、マイボールのラインアウトで再開される(50 22)。\nまた、キックされたボールがタッチライン方向に飛ばず、デッドボールラインを超えた場合、ミスキックとなる。",
+      relatedVideos: [],
+      youtubeVideo:null,
+    }    
+    ]
+  },
   { id: "maul", title: "モール", isPublished: false, lessons: [] },
   { id: "pk-fk", title: "ペナルティキック・フリーキック", isPublished: false, lessons: [] },
   { id: "scoring-kick", title: "スコアリングキック", isPublished: false, lessons: [] },
