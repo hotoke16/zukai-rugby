@@ -441,7 +441,57 @@ const STUDY_THEMES = [
       explanation: "ラインアウトの参加人数はアタック側が自由に決めて良い（最低2人から）。ディフェンス側はアタック側が決めた人数以下にしなければならない。ディフェンス側が多く参加した場合、反則となりフリーキックが与えられる。",
       relatedVideos: [],
       youtubeVideo:null
-    }
+      },
+      {
+      id: "lineout02",
+      title: "ラインアウトの立ち位置",
+      images: [
+        "/img/29.ラインアウト立ち位置 (1).JPG",
+        "/img/29.ラインアウト立ち位置 (2).JPG",
+      ],
+      explanation: "ラインアウト時のオフサイドラインは攻守ともにボールを投入するラインから10m後方になる。両チームともレシーバーを設置でき、味方から2m離れた位置に立たせることができる。ただし立てる位置は5mラインと15mラインの間である。",
+      relatedVideos: [],
+      youtubeVideo:null
+      },
+      {
+      id: "lineout03",
+      title: "ラインアウトのノットストレート",
+      images: [
+        "/img/39.ノットストレート  (1).JPG",
+        "/img/39.ノットストレート  (2).JPG",
+        "/img/39.ノットストレート  (3).JPG",
+        "/img/39.ノットストレート  (4).JPG",
+      ],
+      explanation: "ラインアウトでは、ボールをまっすぐに投げなければならない。ボールが曲がってしまった場合、ノットストレートとなり、相手ボールになる。相手チームはラインアウトか15mライン上のスクラムでの再開を選ぶことができる。",
+      relatedVideos: [],
+      youtubeVideo:null
+      },
+      {
+      id: "lineout04",
+      title: "ラインアウトのノット1m",
+      images: [
+        "/img/64.ノット1m (1).jpg",
+        "/img/64.ノット1m (2).jpg",
+        "/img/64.ノット1m (3).jpg",
+        "/img/64.ノット1m (4).jpg",
+      ],
+      explanation: "ラインアウトでは、マークオブタッチ（中心線）から両チームそれぞれ50cm開き、1mの距離をあけなければならない。1mの距離をあけていない場合は、相手にフリーキックが与えられる。",
+      relatedVideos: [],
+      youtubeVideo:null
+      },
+      {
+      id: "lineout05",
+      title: "ラインアウトのノット5m",
+      images: [
+        "/img/66.ノット5m (1).jpg",
+        "/img/66.ノット5m (2).jpg",
+        "/img/66.ノット5m (3).jpg",
+        "/img/66.ノット5m (4).jpg",
+      ],
+      explanation: "ラインアウトでは、攻撃側はボールを5mラインを超えるように投げなければならない。ボールが5mラインを超えなかったら、相手にフリーキックが与えられる。",
+      relatedVideos: [],
+      youtubeVideo:null
+      },
     ]
   },
   { id: "kickoff",
@@ -461,8 +511,67 @@ const STUDY_THEMES = [
       youtubeVideo:{
         title: "意外と知らないキックオフのルールとは？バリエーションについても3つに分けて図解で解説！",
         url: "https://youtu.be/30SxcLFYpn4"
-      }
-    }
+        }
+      },
+      {
+      id: "kickoff02",
+      title: "キックオフがデッドボールになった場合",
+      images: [
+        "/img/71.キックオフミス① (1).jpg",
+        "/img/71.キックオフミス① (2).jpg",
+        "/img/71.キックオフミス① (3).jpg",
+      ],
+      explanation: "キックオフで蹴られたボールがインゴールエリアに入り、相手がボールを押さえた、あるいはボールが外に出た場合、相手チームはキックオフのやり直しか中央でのスクラムを選択することができる。",
+      relatedVideos: [],
+      youtubeVideo: null,
+      },
+      {
+      id: "kickoff03",
+      title: "キックオフがダイレクトタッチになった場合",
+      images: [
+        "/img/72.キックオフミス② (1).jpg",
+        "/img/72.キックオフミス② (2).jpg",
+        "/img/72.キックオフミス② (3).jpg",
+        "/img/72.キックオフミス② (4).jpg",
+      ],
+      explanation: "キックオフで蹴られたボールがバウンドせずに直接タッチラインの外に出た場合、相手チームはキックオフのやり直し、中央でのスクラム、中央でのラインアウトを選択することができる。",
+      relatedVideos: [],
+      youtubeVideo:{
+        title: "意外と知らないキックオフのルールとは？バリエーションについても3つに分けて図解で解説！",
+        url: "https://youtu.be/30SxcLFYpn4"
+        }
+      },
+      {
+      id: "kickoff04",
+      title: "キックオフが10mラインに達しない場合",
+      images: [
+        "/img/73.キックオフミス③ (1).jpg",
+        "/img/73.キックオフミス③ (2).jpg",
+        "/img/73.キックオフミス③ (3).jpg",
+        "/img/73.キックオフミス③ (4).jpg",
+      ],
+      explanation: "キックオフで蹴られたボールが10mラインを超えなかった場合、相手チームはキックオフのやり直し、中央でのスクラム、ボールを確保してプレーを継続することを選択することができる。",
+      relatedVideos: [],
+      youtubeVideo:{
+        title: "意外と知らないキックオフのルールとは？バリエーションについても3つに分けて図解で解説！",
+        url: "https://youtu.be/30SxcLFYpn4"
+        }
+      },
+      {
+      id: "kickoff01",
+      title: "キックオフをドロップキックで行わない場合",
+      images: [
+        "/img/74.キックオフミス④ (1).jpg",
+        "/img/74.キックオフミス④ (2).jpg",
+        "/img/74.キックオフミス④ (3).jpg",
+      ],
+      explanation: "キックオフはドロップキック（ボールを一度地面に落として蹴る）で行う。ドロップキックで行わなかった場合、相手チームはキックオフのやり直し、中央でのスクラム、選択することができる。",
+      relatedVideos: [],
+      youtubeVideo:{
+        title: "意外と知らないキックオフのルールとは？バリエーションについても3つに分けて図解で解説！",
+        url: "https://youtu.be/30SxcLFYpn4"
+        }
+      },
     ]
   },
   { id: "inplay-kick",
@@ -471,7 +580,7 @@ const STUDY_THEMES = [
     lessons: [
       {
       id: "inplay-kick01",
-      title: "キックの出し方",
+      title: "タッチキックの基本",
       images: [
         "/img/10.キックの出し方 (1).JPG",
         "/img/10.キックの出し方 (2).JPG",
@@ -479,11 +588,92 @@ const STUDY_THEMES = [
         "/img/10.キックの出し方 (4).JPG",
         "/img/11.キックの出し方 (1).JPG",
         "/img/11.キックの出し方 (2).JPG",
-    ] ,
+      ] ,
       explanation: "キックをした場所が自陣22mライン内側・22mライン外側とでキックの出し方、出した後のラインアウト場所が変わる。\nペナルティキックの場合はどのエリアでもノーバウンドで自由にタッチに出せる。\n自陣から敵陣22mライン内側にワンバウンドで蹴り出すと、マイボールのラインアウトで再開される(50 22)。\nまた、キックされたボールがタッチライン方向に飛ばず、デッドボールラインを超えた場合、ミスキックとなる。",
       relatedVideos: [],
-      youtubeVideo:null,
-    }    
+      youtubeVideo:{
+        title: "ラグビーにおけるキックの出し方・再開場所まとめ。ルールをわかりやすく解説します！",
+        url: "https://youtu.be/5q0mGcu8F4A"
+      }
+      },
+      {
+      id: "inplay-kick02",
+      title: "22mライン内側からのタッチキック",
+      images: [
+        "/img/15.タッチキック 22mイン (1).JPG",
+        "/img/15.タッチキック 22mイン (2).JPG",
+      ] ,
+      explanation: "自陣22mライン内側からボールを外に蹴り出すと出た地点から相手ボールラインアウトでスタートする。ボールの出方はノーバウンド（ダイレクトタッチ）で問題ない。",
+      relatedVideos: [
+        {
+          platform: "x", // "x" または "instagram"
+          title: "22mライン内側からのタッチキックで大きく前進させたシーン",
+          url: "https://x.com/premrugby/status/1813989693572239714"
+        },
+      ],
+      youtubeVideo:{
+        title: "ラグビーにおけるキックの出し方・再開場所まとめ。ルールをわかりやすく解説します！",
+        url: "https://youtu.be/5q0mGcu8F4A"
+        }
+      },
+      {
+      id: "inplay-kick03",
+      title: "22mライン外側からのタッチキック",
+      images: [
+        "/img//17.タッチキック 22mアウト  (1).JPG",
+        "/img//17.タッチキック 22mアウト  (2).JPG",
+        "/img//17.タッチキック 22mアウト  (3).JPG",
+        "/img//17.タッチキック 22mアウト  (4).JPG",
+      ] ,
+      explanation: "自陣22mライン外側からボールを外に蹴り出す場合、ワンバウンド以上で出たら、出た地点から相手ボールラインアウトでスタートする。ノーバウンドで出たら蹴った地点から相手ボールラインアウトでスタートする。",
+      relatedVideos: [
+        {
+          platform: "x", // "x" または "instagram"
+          title: "22mライン外側からバウンドさせてタッチに出し、大きく前進させたシーン",
+          url: "https://x.com/JRFUMedia/status/1682643117965713408"
+        },
+      ],
+      youtubeVideo:{
+        title: "ラグビーにおけるキックの出し方・再開場所まとめ。ルールをわかりやすく解説します！",
+        url: "https://youtu.be/5q0mGcu8F4A"
+        }
+      },
+      {
+      id: "inplay-kick04",
+      title: "50 22(フィフティートゥエンティトゥー)",
+      images: [
+        "/img/16.タッチキック 50 22 (1).JPG",
+        "/img/16.タッチキック 50 22 (2).JPG",
+      ] ,
+      explanation: "自陣（ハーフウェイライン内側）からボールを敵陣22mライン内側にワンバウンド以上で蹴り出すと出た地点からマイボールラインアウトでスタートする(通称 50 22)。",
+      relatedVideos: [
+        {
+          platform: "x", // "x" または "instagram"
+          title: "50 22の成功例",
+          url: "https://x.com/RICOH_BlackRams/status/1793250959482867983"
+        },
+      ],
+      youtubeVideo:{
+        title: "ラグビーにおけるキックの出し方・再開場所まとめ。ルールをわかりやすく解説します！",
+        url: "https://youtu.be/5q0mGcu8F4A"
+        }
+      },
+      {
+      id: "inplay-kick05",
+      title: "キック時のオフサイド",
+      images: [
+        "/img/24.キックオフサイド (1).jpg",
+        "/img/24.キックオフサイド (2).jpg",
+        "/img/24.キックオフサイド (3).jpg",
+        "/img/24.キックオフサイド (4).jpg",
+      ] ,
+      explanation: "キックをした選手より前にいる選手はオフサイドであり、ボールを取ったり、タックルをするなどボールに対してプレーしてはならず、後ろに下がる意志を示さなければならない。キックをした選手かその後ろにいる選手に追い抜かされる、あるいは相手選手がキックをしたらオンサイドになる。",
+      relatedVideos: [],
+      youtubeVideo:{
+        title: "まずはこれだけ覚えればOK！ラグビーのオフサイド超入門！",
+        url: "https://youtu.be/Wsifvh2yZf4"
+        }
+      },
     ]
   },
   { id: "maul", title: "モール", isPublished: false, lessons: [] },
