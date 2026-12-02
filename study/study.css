@@ -718,3 +718,111 @@ body {
 .carousel-img-box img.is-fading {
   animation: imageFadeIn 0.35s ease-out forwards;
 }
+
+/* ==========================================
+   無料版：ロック状態＆完全版ポップアップ
+========================================== */
+.theme-card.is-locked {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  cursor: pointer;
+}
+
+.theme-card.is-locked .theme-num {
+  background: #475569;
+}
+
+.theme-status.is-locked {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.free-info-banner {
+  margin-top: 20px;
+  padding: 12px 14px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* クイズ版と同デザインの完全版誘導ポップアップ */
+.premium-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(9, 29, 62, 0.65);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.premium-modal-box {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.premium-modal-alert {
+  padding: 18px 14px;
+  background-color: #fff3cd;
+  border-left: 6px solid #ffc107;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #856404;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.premium-modal-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: #6b5306;
+}
+
+.premium-modal-cta {
+  display: block;
+  margin-top: 14px;
+  padding: 12px;
+  background: #1565c0;
+  color: #ffffff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(21, 101, 192, 0.3);
+}
+
+.premium-modal-close {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 無料版：第2章以降のお試しバッジ */
+.theme-status.is-trial {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}

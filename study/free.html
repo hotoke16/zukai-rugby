@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【無料版】図解ラグビー スタディアプリ</title>
+  <link rel="stylesheet" href="study.css">
+  <link rel="icon" href="/favicon.png" type="image/jpeg">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ==========================================
+         ① ホーム画面（テーマ一覧）
+    ========================================== -->
+    <section id="view-home" class="view active">
+      <header class="main-header">
+        <div class="header-badge">図解ラグビーラボ｜無料体験版</div>
+        <h1 class="main-title">体系学習スタディ</h1>
+        <p class="main-subtitle">第1章「ラグビーの基本」を無料で体験できます</p>
+        
+        <!-- 全体の学習進捗バー（有料版と同じ最新公開数を反映） -->
+        <div class="progress-card">
+          <div class="progress-header">
+            <span>全体の理解度（最新公開数）</span>
+            <span id="total-progress-text">0 / 0 完了</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="total-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <!-- お気に入り復習ボタン -->
+        <button id="btn-open-favorites" class="favorite-list-btn">
+          <span>★ お気に入り登録した項目を復習</span>
+          <span id="favorite-count-badge" class="count-badge">0</span>
+        </button>
+
+        <h2 class="section-heading">学習テーマ一覧</h2>
+        <!-- JSで1〜13のテーマカードを自動生成（1章以外はロック表示） -->
+        <div id="theme-list" class="theme-list"></div>
+
+        <!-- 完全版案内ボックス -->
+        <div class="free-info-banner">
+          <strong>💡 第2章以降の学習について</strong><br>
+          「ラック」「スクラム」「ラインアウト」などの全テーマはメンバーシップ完全版で公開中です。無料版で記録したメモやお気に入りは、完全版へ移行後もそのまま引き継がれます。
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-links" style="margin-bottom: 10px; font-size: 0.8rem;">
+          <a href="https://www.zukai-rugby.com/" style="color: #0f2c59; text-decoration: none;">Webサイト</a>
+          <span style="color: #cbd5e1; margin: 0 8px;">|</span>
+          <a href="https://note.com/zukai_rugby/n/ne4d226a3bf9a" target="_blank" rel="noopener" style="color: #0f2c59; text-decoration: none;">図解ラグビーラボ（note）</a>
+        </div>
+        <p class="amazon-disclaimer">
+          Amazonのアソシエイトとして、図解ラグビーラボは適格販売により収入を得ています。
+        </p>
+        <p class="copyright">&copy; 2026 図解ラグビーラボ All Rights Reserved.</p>
+      </footer>
+    </section>
+
+    <!-- ==========================================
+         ② 子テーマ一覧画面（テーマ詳細リスト）
+    ========================================== -->
+    <section id="view-subthemes" class="view">
+      <header class="navy-header">
+        <div class="header-top-row">
+          <span class="header-label" id="subtheme-header-number">THEME 01</span>
+          <span class="header-progress-pill" id="subtheme-progress-pill">0 / 6 理解済み</span>
+        </div>
+        <h1 class="detail-title" id="subtheme-header-title">ラグビーの基本</h1>
+      </header>
+
+      <div class="content-body">
+        <div id="subtheme-list" class="subtheme-list"></div>
+
+        <div class="bottom-single-nav">
+          <button type="button" class="nav-btn nav-btn-solid" id="btn-subtheme-to-home">
+            🏠 ホームに戻る
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ③ 学習詳細画面（図解・解説・動画・メモ）
+    ========================================== -->
+    <section id="view-lesson" class="view">
+      <header class="navy-header">
+        <div class="header-top-row">
+          <span class="header-label" id="lesson-theme-name">テーマ：ラグビーの基本</span>
+          <button type="button" id="btn-toggle-favorite" class="fav-pill-btn">
+            ★ お気に入り（保存）
+          </button>
+        </div>
+        <div class="title-check-row">
+          <h1 class="detail-title" id="lesson-title">人数</h1>
+          <button type="button" id="btn-toggle-complete" class="complete-pill-btn">
+            ✓ 理解したらチェック
+          </button>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <!-- 図解カルーセルエリア -->
+        <div id="carousel-wrapper" class="carousel-wrapper">
+          <div class="carousel-stage" id="carousel-stage">
+            <button type="button" class="carousel-arrow prev" id="btn-slide-prev" aria-label="前の画像">‹</button>
+            <div class="carousel-img-box">
+              <img id="carousel-img" src="" alt="図解スライド">
+            </div>
+            <button type="button" class="carousel-arrow next" id="btn-slide-next" aria-label="次の画像">›</button>
+          </div>
+          <div class="carousel-indicators" id="carousel-indicators">
+            <div class="carousel-dots" id="carousel-dots"></div>
+            <span class="carousel-counter" id="carousel-counter">1/1</span>
+          </div>
+        </div>
+
+        <!-- 解説テキスト -->
+        <div class="explanation-box">
+          <p id="lesson-explanation" class="explanation-text"></p>
+        </div>
+
+        <!-- 関連動画（X・Instagram） -->
+        <div id="related-videos-section" class="media-section">
+          <h2 class="media-heading">関連動画（X・Instagram）</h2>
+          <div id="related-videos-grid" class="sns-grid"></div>
+        </div>
+
+        <!-- 図解ラグビー YouTube解説動画 -->
+        <div id="youtube-section" class="media-section">
+          <h2 class="media-heading">図解ラグビー YouTube解説動画</h2>
+          <a id="youtube-card-link" href="#" target="_blank" rel="noopener noreferrer" class="youtube-card">
+            <div class="yt-icon-box">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#FF0000">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </div>
+            <div class="yt-title" id="youtube-video-title"></div>
+            <div class="yt-badge">視聴 ▶</div>
+          </a>
+        </div>
+
+        <!-- マイメモ（自分用の覚え書き） -->
+        <div class="memo-section">
+          <div class="memo-header-row">
+            <h2 class="media-heading" style="margin-bottom: 0;">マイメモ（自分用の覚え書き）</h2>
+            <span id="memo-status" class="memo-status">自動保存済み</span>
+          </div>
+          <div class="memo-box">
+            <textarea id="lesson-memo" rows="3" placeholder="💡 ここに気づいたことやメモを入力...（完全版にも引き継がれます）"></textarea>
+          </div>
+        </div>
+
+        <!-- 下部ナビゲーション -->
+        <div class="lesson-nav-grid">
+          <button type="button" id="btn-prev-lesson" class="nav-btn nav-btn-outline">← 前へ</button>
+          <button type="button" id="btn-next-lesson" class="nav-btn nav-btn-solid">次へ →</button>
+          <button type="button" id="btn-back-to-theme" class="nav-btn nav-btn-outline">← テーマに戻る</button>
+          <button type="button" id="btn-back-to-home" class="nav-btn nav-btn-solid">🏠 ホームに戻る</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==========================================
+       完全版案内ポップアップ（モーダル）
+  ========================================== -->
+  <div id="premium-modal" class="premium-modal-overlay" style="display: none;">
+    <div class="premium-modal-box">
+      <div class="premium-modal-alert">
+        🔒 完全版の利用は「図解ラグビーラボ」から！<br>
+        <span id="premium-modal-theme-name" class="premium-modal-sub">このテーマはメンバー限定コンテンツです</span>
+        <a href="https://note.com/zukai_rugby/n/ne4d226a3bf9a" target="_blank" rel="noopener noreferrer" class="premium-modal-cta">
+          詳細を見る
+        </a>
+      </div>
+      <button type="button" id="btn-close-premium-modal" class="premium-modal-close">
+        閉じる
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // 無料版モードとして起動（第1章 "basic" のみ解放）
+    window.APP_MODE = "free";
+    window.FREE_THEME_ID = "basic";
+  </script>
+  <script src="study-data.js"></script>
+  <script src="study-app.js"></script>
+</body>
+</html>

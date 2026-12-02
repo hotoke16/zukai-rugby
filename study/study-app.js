@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // localStorage 保存用キー
+  // 無料版判定（study-free.html で window.APP_MODE = "free" が指定された場合のみ制限）
+  const isFreeMode = window.APP_MODE === "free";
+  const freeThemeId = window.FREE_THEME_ID || "basic";
+
+  // localStorage 保存用キー（有料版・無料版で完全共通）
   const STORAGE_KEYS = {
     FAVORITES: "zukai_study_favorites",
     COMPLETED: "zukai_study_completed",
@@ -11,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let completed = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPLETED) || "[]");
   let memos = JSON.parse(localStorage.getItem(STORAGE_KEYS.MEMOS) || "{}");
 
-  let currentMode = "theme"; // "theme" または "favorite"
+  let currentMode = "theme";
   let currentThemeIndex = 0;
   let currentLessonList = [];
   let currentLessonIndex = 0;
@@ -36,6 +40,41 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem(STORAGE_KEYS.MEMOS, JSON.stringify(memos));
   }
 
+  // 現在表示中のレッスンが「無料版の制限対象（第2章以降）」か判定
+  function isCurrentLessonLocked() {
+    if (!isFreeMode) return false;
+    const lesson = currentLessonList[currentLessonIndex];
+    return lesson && lesson.parentThemeId !== freeThemeId;
+  }
+
+  // 完全版案内ポップアップ制御
+  const premiumModal = document.getElementById("premium-modal");
+  const modalThemeLabel = document.getElementById("premium-modal-theme-name");
+  const closeModalBtn = document.getElementById("btn-close-premium-modal");
+
+  function openPremiumModal(featureLabel) {
+    if (!premiumModal) return;
+    if (modalThemeLabel) {
+      modalThemeLabel.textContent = featureLabel
+        ? `「${featureLabel}」は完全版メンバー限定機能です`
+        : "この機能は完全版メンバー限定コンテンツです";
+    }
+    premiumModal.style.display = "flex";
+  }
+
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", () => {
+      premiumModal.style.display = "none";
+    });
+  }
+  if (premiumModal) {
+    premiumModal.addEventListener("click", e => {
+      if (e.target === premiumModal) {
+        premiumModal.style.display = "none";
+      }
+    });
+  }
+
   // ==========================================
   // ① ホーム画面の描画
   // ==========================================
@@ -57,28 +96,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "theme-card" + (theme.isPublished ? "" : " is-disabled");
 
-      const statusText = theme.isPublished ? "学習する ›" : "準備中";
-      const statusClass = theme.isPublished ? "is-open" : "is-coming";
+      if (!theme.isPublished) {
+        // 未公開（準備中）のテーマ
+        card.className = "theme-card is-disabled";
+        card.innerHTML = `
+          <div class="theme-card-left">
+            <span class="theme-num">${num}</span>
+            <span class="theme-name">${theme.title}</span>
+          </div>
+          <span class="theme-status is-coming">準備中</span>
+        `;
+        card.disabled = true;
+      } else {
+        // 公開済みテーマ（無料版でも2章以降をタップして子テーマへ進める）
+        const isTrialTheme = isFreeMode && theme.id !== freeThemeId;
+        card.className = "theme-card" + (isTrialTheme ? " is-trial" : "");
 
-      card.innerHTML = `
-        <div class="theme-card-left">
-          <span class="theme-num">${num}</span>
-          <span class="theme-name">${theme.title}</span>
-        </div>
-        <span class="theme-status ${statusClass}">${statusText}</span>
-      `;
+        let badgeLabel = "学習する ›";
+        let badgeClass = "is-open";
+        if (isFreeMode) {
+          badgeLabel = isTrialTheme ? "お試し ›" : "無料学習 ›";
+          badgeClass = isTrialTheme ? "is-trial" : "is-open";
+        }
 
-      if (theme.isPublished) {
+        card.innerHTML = `
+          <div class="theme-card-left">
+            <span class="theme-num">${num}</span>
+            <span class="theme-name">${theme.title}</span>
+          </div>
+          <span class="theme-status ${badgeClass}">${badgeLabel}</span>
+        `;
         card.addEventListener("click", () => {
           currentMode = "theme";
           currentThemeIndex = index;
           renderSubthemes();
           switchView("subthemes");
         });
-      } else {
-        card.disabled = true;
       }
 
       themeListEl.appendChild(card);
@@ -94,13 +148,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // お気に入り一覧を開く
   document.getElementById("btn-open-favorites").addEventListener("click", () => {
     const allFavLessons = [];
-    // ★変更：お気に入り一覧でも「テーマ番号-子テーマ番号（例：1-2）」を維持して格納
     STUDY_THEMES.forEach((theme, tIdx) => {
       if (theme.isPublished && theme.lessons) {
         theme.lessons.forEach((lesson, lIdx) => {
           if (favorites.includes(lesson.id)) {
             allFavLessons.push({
               ...lesson,
+              parentThemeId: theme.id,
               parentThemeTitle: theme.title,
               numberLabel: `${tIdx + 1}-${lIdx + 1}`
             });
@@ -131,9 +185,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("subtheme-header-number").textContent = `THEME ${numStr}`;
     document.getElementById("subtheme-header-title").textContent = theme.title;
 
-    // ★変更：各子テーマに「テーマ番号-子テーマ番号（例：1-1, 2-3）」を付与
     currentLessonList = theme.lessons.map((l, idx) => ({
       ...l,
+      parentThemeId: theme.id,
       parentThemeTitle: theme.title,
       numberLabel: `${themeNum}-${idx + 1}`
     }));
@@ -170,7 +224,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isFav) badgesHtml += `<span class="mini-badge fav">★ お気に入り</span>`;
       if (hasMemo) badgesHtml += `<span class="mini-badge memo">📝 メモあり</span>`;
 
-      // ★変更：「1-1. 人数」のようにテーマ番号-子テーマ番号で表示
       card.innerHTML = `
         <div class="subtheme-title-wrap">
           <span class="subtheme-title">${lesson.numberLabel}. ${lesson.title}</span>
@@ -194,33 +247,33 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
   function renderLesson() {
     const lesson = currentLessonList[currentLessonIndex];
+    const isLocked = isCurrentLessonLocked();
     currentSlideIndex = 0;
 
-    // ★変更：詳細画面のタイトルにも「1-1. 人数」を表示
     document.getElementById("lesson-theme-name").textContent = `テーマ：${lesson.parentThemeTitle}`;
     document.getElementById("lesson-title").textContent = `${lesson.numberLabel}. ${lesson.title}`;
 
     updateHeaderActionButtons(lesson.id);
-
-    // 画像カルーセル制御
     renderCarousel(lesson.images || [], true);
 
-    // 解説テキスト（改行を<br>に変換）
     const expEl = document.getElementById("lesson-explanation");
     expEl.innerHTML = escapeHtml(lesson.explanation).replace(/\n/g, "<br>");
 
-    // 関連動画（X・Instagram）
     renderRelatedVideos(lesson.relatedVideos || []);
-
-    // YouTube解説動画
     renderYoutubeVideo(lesson.youtubeVideo);
 
-    // マイメモ読み込み
+    // マイメモ読み込み（第2章以降の無料版では読み取り専用にしてタップ時にポップアップ）
     const memoTextarea = document.getElementById("lesson-memo");
     memoTextarea.value = memos[lesson.id] || "";
+    if (isLocked) {
+      memoTextarea.setAttribute("readonly", "readonly");
+      memoTextarea.placeholder = "🔒 マイメモ機能は完全版で利用できます（タップで詳細）";
+    } else {
+      memoTextarea.removeAttribute("readonly");
+      memoTextarea.placeholder = "💡 ここに気づいたことやメモを入力...";
+    }
     document.getElementById("memo-status").classList.remove("is-visible");
 
-    // 「前へ」「次へ」ボタンの有効/無効
     document.getElementById("btn-prev-lesson").disabled = currentLessonIndex === 0;
     document.getElementById("btn-next-lesson").disabled = currentLessonIndex >= currentLessonList.length - 1;
   }
@@ -246,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ★変更：カルーセル描画（フワッと切り替わるアニメーション付き）
+  // カルーセル描画（1枚目は表示し、2枚目以降への操作時にポップアップ）
   function renderCarousel(images, withFade = true) {
     const wrapper = document.getElementById("carousel-wrapper");
     if (!images || images.length === 0) {
@@ -260,10 +313,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const counterEl = document.getElementById("carousel-counter");
     const prevArrow = document.getElementById("btn-slide-prev");
     const nextArrow = document.getElementById("btn-slide-next");
+    const isLocked = isCurrentLessonLocked();
 
     if (withFade) {
       imgEl.classList.remove("is-fading");
-      void imgEl.offsetWidth; // ブラウザに再描画を認識させてアニメーションを毎回発火
+      void imgEl.offsetWidth;
       imgEl.classList.add("is-fading");
     }
 
@@ -287,6 +341,10 @@ document.addEventListener("DOMContentLoaded", () => {
       dot.type = "button";
       dot.className = "carousel-dot" + (i === currentSlideIndex ? " active" : "");
       dot.addEventListener("click", () => {
+        if (isLocked && i > 0) {
+          openPremiumModal("2枚目以降の図解スライド");
+          return;
+        }
         if (currentSlideIndex === i) return;
         currentSlideIndex = i;
         renderCarousel(images, true);
@@ -294,11 +352,17 @@ document.addEventListener("DOMContentLoaded", () => {
       dotsEl.appendChild(dot);
     });
 
-    counterEl.textContent = `${currentSlideIndex + 1}/${images.length}`;
+    counterEl.textContent = isLocked
+      ? `1/${images.length}（続きは完全版）`
+      : `${currentSlideIndex + 1}/${images.length}`;
   }
 
-  // 矢印クリック＆スマホスワイプ操作
+  // 左右矢印ボタン
   document.getElementById("btn-slide-prev").addEventListener("click", () => {
+    if (isCurrentLessonLocked()) {
+      openPremiumModal("図解スライドの切り替え");
+      return;
+    }
     const images = currentLessonList[currentLessonIndex].images || [];
     if (images.length <= 1) return;
     currentSlideIndex = (currentSlideIndex - 1 + images.length) % images.length;
@@ -306,12 +370,17 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("btn-slide-next").addEventListener("click", () => {
+    if (isCurrentLessonLocked()) {
+      openPremiumModal("2枚目以降の図解スライド");
+      return;
+    }
     const images = currentLessonList[currentLessonIndex].images || [];
     if (images.length <= 1) return;
     currentSlideIndex = (currentSlideIndex + 1) % images.length;
     renderCarousel(images, true);
   });
 
+  // スマホ左右スワイプ操作（第2章以降はスワイプでポップアップ表示）
   let touchStartX = 0;
   const stageEl = document.getElementById("carousel-stage");
   stageEl.addEventListener("touchstart", e => {
@@ -320,12 +389,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   stageEl.addEventListener("touchend", e => {
     const diffX = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diffX) <= 35) return;
+
+    if (isCurrentLessonLocked()) {
+      openPremiumModal("図解スライドの切り替え");
+      return;
+    }
+
     const images = currentLessonList[currentLessonIndex].images || [];
     if (images.length <= 1) return;
-    if (diffX > 40) {
+    if (diffX > 35) {
       currentSlideIndex = (currentSlideIndex - 1 + images.length) % images.length;
       renderCarousel(images, true);
-    } else if (diffX < -40) {
+    } else if (diffX < -35) {
       currentSlideIndex = (currentSlideIndex + 1) % images.length;
       renderCarousel(images, true);
     }
@@ -360,11 +436,20 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="sns-badge-icon ${isIg ? "is-ig" : "is-x"}">${iconSvg}</span>
         <span class="sns-card-title">${escapeHtml(v.title)}</span>
       `;
+
+      // 第2章以降の無料版ではリンク遷移を止めてポップアップを表示
+      a.addEventListener("click", e => {
+        if (isCurrentLessonLocked()) {
+          e.preventDefault();
+          openPremiumModal("関連動画（X・Instagram）");
+        }
+      });
+
       grid.appendChild(a);
     });
   }
 
-  // YouTube解説動画描画
+  // YouTube解説動画描画＆クリック制御
   function renderYoutubeVideo(yt) {
     const section = document.getElementById("youtube-section");
     if (!yt || !yt.url) {
@@ -376,6 +461,13 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("youtube-card-link").href = yt.url;
     document.getElementById("youtube-video-title").textContent = yt.title;
   }
+
+  document.getElementById("youtube-card-link").addEventListener("click", e => {
+    if (isCurrentLessonLocked()) {
+      e.preventDefault();
+      openPremiumModal("YouTube解説動画");
+    }
+  });
 
   // お気に入り・理解済み・メモの操作イベント
   document.getElementById("btn-toggle-favorite").addEventListener("click", () => {
@@ -400,9 +492,27 @@ document.addEventListener("DOMContentLoaded", () => {
     updateHeaderActionButtons(id);
   });
 
-  // メモは入力のたびに自動保存
+  // マイメモ：第2章以降の無料版ではタップ時にポップアップ表示
+  const memoTextareaEl = document.getElementById("lesson-memo");
+  memoTextareaEl.addEventListener("click", e => {
+    if (isCurrentLessonLocked()) {
+      e.preventDefault();
+      memoTextareaEl.blur();
+      openPremiumModal("マイメモ機能");
+    }
+  });
+
+  memoTextareaEl.addEventListener("focus", e => {
+    if (isCurrentLessonLocked()) {
+      e.preventDefault();
+      memoTextareaEl.blur();
+      openPremiumModal("マイメモ機能");
+    }
+  });
+
   let memoTimer = null;
-  document.getElementById("lesson-memo").addEventListener("input", e => {
+  memoTextareaEl.addEventListener("input", e => {
+    if (isCurrentLessonLocked()) return;
     const id = currentLessonList[currentLessonIndex].id;
     memos[id] = e.target.value;
     saveState();
@@ -459,6 +569,5 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/"/g, "&quot;");
   }
 
-  // 初期起動
   renderHome();
 });
