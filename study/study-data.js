@@ -307,7 +307,89 @@ const STUDY_THEMES = [
         youtubeVideo: null
       },
     ] },
-  { id: "advantage", title: "アドバンテージ", isPublished: false, lessons: [] },
+  { 
+    id: "advantage",
+    title: "アドバンテージ",
+    isPublished: true, 
+    lessons: [
+      {
+        id: "advantage-01",
+        title: "アドバンテージの基本",
+        // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
+        images: [
+          "/img/12.アドバンテージ (1).JPG",
+          "/img/12.アドバンテージ (2).JPG",
+          "/img/12.アドバンテージ (3).JPG",
+        ],
+        explanation:
+          "ラグビーは反則が起きても、反則をもらった側のチームが有利な展開であれば、レフリーはプレーを止めず継続させる（アドバンテージという）。",
+        relatedVideos: [],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: {
+          title: "アドバンテージの適用範囲について！反則の種類によってどう変わるか根拠も踏まえて説明しました！",
+          url: "https://youtu.be/G1fm7uYF2NI"
+        }
+      },
+      {
+        id: "advantage-02",
+        title: "アドバンテージ後の選択肢",
+        images: [
+          "/img/57.アドバンテージ 選択 (1).jpg",
+          "/img/57.アドバンテージ 選択 (2).jpg",
+          "/img/57.アドバンテージ 選択 (3).jpg",
+          "/img/57.アドバンテージ 選択 (4).jpg",
+        ],
+        explanation:
+          "アドバンテージ（相手の反則があって、有利になった状態）をもらってボールを保持している間は、ミスをしても相手の反則によって再びマイボールでスタートされる。よってキックパスをするなどリスクの高いプレーを選択するのが有効である。",
+        relatedVideos: [
+          {
+            platform: "x", // "x" または "instagram"
+            title: "パナソニックがモールでアドバンテージをもらって、キックパスのリスクをとったプレー",
+            url: "https://x.com/Panasonic_WK/status/1487431599507767299"
+          },
+          {
+            platform: "x", // "x" または "instagram"
+            title: "日本アドバンテージをもらい、ドロップゴールのリスクをとったプレー",
+            url: "https://x.com/JekOfficial/status/1790555414649770133"
+          },
+        ],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: {
+          title: "アドバンテージの適用範囲について！反則の種類によってどう変わるか根拠も踏まえて説明しました！",
+          url: "https://youtu.be/G1fm7uYF2NI"
+        }
+      },
+      {
+        id: "advantage-03",
+        title: "アドバンテージの適用範囲",
+        // 図解画像のパス（複数枚ならカンマ区切り、まだ無ければ [] にする）
+        images: [
+          "/img/101.アドバン適用範囲 (1).jpg",
+          "/img/101.アドバン適用範囲 (2).jpg",
+          "/img/101.アドバン適用範囲 (3).jpg",
+          "/img/101.アドバン適用範囲 (4).jpg",
+        ],
+        explanation:
+          "アドバンテージ適用の範囲は反則の種類によって異なる。ノックフォワードの場合は、スクラムで再開されるので適用範囲は狭く、10m程度前進すれば解消される。オフサイドなどの場合は、ペナルティキックで再開されるのでキックで前に出られる分、適用範囲が広い。",
+        relatedVideos: [
+          {
+            platform: "x", // "x" または "instagram"
+            title: "キャノンがノックフォワードアドバンテージをもらうも、前進したことでアドバンテージが解消されたシーン",
+            url: "https://x.com/LeagueOne_JP/status/1997954356084383980"
+          },
+          {
+            platform: "x", // "x" または "instagram"
+            title: "オールブラックスがアドバンテージをもらうも、ミスが連発し反則に戻るシーン",
+            url: "https://x.com/rugbyontnt/status/1860439968536989922"
+          },
+        ],
+        // YouTube解説動画 ※ない場合は null にすれば枠ごと非表示になります
+        youtubeVideo: {
+          title: "アドバンテージの適用範囲について！反則の種類によってどう変わるか根拠も踏まえて説明しました！",
+          url: "https://youtu.be/G1fm7uYF2NI"
+        }
+      },
+    ] },
   { id: "scrum", title: "スクラム", isPublished: false, lessons: [] },
   { id: "lineout", title: "ラインアウト", isPublished: false, lessons: [] },
   { id: "kickoff", title: "キックオフ", isPublished: false, lessons: [] },
