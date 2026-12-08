@@ -407,22 +407,78 @@ const STUDY_THEMES = [
       youtubeVideo:null
       },
       {
-      id: "scrum02",
-      title: "スクラム時のオフサイドライン",
-      images: [
-        "/img/26.スクラム時のオフサイドライン (1).jpg",
-        "/img/26.スクラム時のオフサイドライン (2).jpg",
-        "/img/26.スクラム時のオフサイドライン (3).jpg",
+        id: "scrum04",
+        title: "スクラム概要",
+        images: [
+          "/img/36.スクラム概要 (1).jpg",
+          "/img/36.スクラム概要 (2).jpg",
+          "/img/36.スクラム概要 (3).jpg",
+          "/img/36.スクラム概要 (4).jpg",
       ],
-      explanation:"スクラム時のオフサイドラインは攻守ともにスクラム最後尾のナンバーエイトの足から5m後方になる。ディフェンス側のスクラムハーフのオフサイドラインは、ボール投入側（付近）であればスクラムのセンターライン、もしくは味方ナンバーエイトの足になる。" ,
-      relatedVideos: [
-        {
+        explanation:"スクラムはアタックの進行方向に対して基本的に左側から投入される。スクラムハーフが投入したら、前列の中心にいるフッカーがボールを後ろに蹴る。ディフェンス側は投入した瞬間に押すことができ、ボールを奪うことも可能である。" ,
+        relatedVideos: [],
+        youtubeVideo:null
+      },
+      {
+        id: "scrum02",
+        title: "スクラム時のオフサイドライン",
+        images: [
+          "/img/26.スクラム時のオフサイドライン (1).jpg",
+          "/img/26.スクラム時のオフサイドライン (2).jpg",
+          "/img/26.スクラム時のオフサイドライン (3).jpg",
+      ],
+        explanation:"スクラム時のオフサイドラインは攻守ともにスクラム最後尾のナンバーエイトの足から5m後方になる。ディフェンス側のスクラムハーフのオフサイドラインは、ボール投入側（付近）であればスクラムのセンターライン、もしくは味方ナンバーエイトの足になる。" ,
+        relatedVideos: [
+          {
           platform: "x", // "x" または "instagram"
           title: "オーストラリアのハーフのディフェンスのポジションによって、ディフェンスが成功した例",
           url: "https://x.com/JekOfficial/status/1968225127637950719"
-        },
-      ],
-      youtubeVideo:null
+          },
+        ],
+        youtubeVideo:null
+      },
+      {
+        id: "scrum03",
+        title: "スクラムからのアタック",
+        images: [
+          "/img/27.スクラムからのアタック (1).jpg",
+          "/img/27.スクラムからのアタック (2).jpg",
+          "/img/27.スクラムからのアタック (3).jpg",
+        ],
+        explanation:"グラウンド中央でのスクラムは、左右どちらにも攻めることができるのでアタックの選択肢は多い。ナンバーエイトとスクラムハーフがサインプレーなどで連携すると相手もディフェンスがしづらくなる。" ,
+        relatedVideos: [
+          {
+          platform: "x", // "x" または "instagram"
+          title: "センタースクラムからハーフが右に開いて、ナンバーエイトが左へ展開した例",
+          url: "https://x.com/UrayasuDRocks/status/1736715640927645998"
+          },
+          {
+          platform: "x", // "x" または "instagram"
+          title: "センタースクラムからハーフが持ち出して、パスダミーを仕掛けて突破した例",
+          url: "https://x.com/rugbyworldcupjp/status/1702783189020717068"
+          },
+          {
+          platform: "x", // "x" または "instagram"
+          title: "センタースクラムからフルバックが左から右へ移動し、内側へのパスで突破した例",
+          url: "https://x.com/rugbykuronekoya/status/1672570769958633473"
+          },
+        ],
+        youtubeVideo:null
+      },
+      {
+        id: "scrum05",
+        title: "アーリープッシュ",
+        images: [
+          "/img/90.アーリープッシュ (1).jpg",
+          "/img/90.アーリープッシュ (2).jpg",
+          "/img/90.アーリープッシュ (3).jpg",
+          "/img/90.アーリープッシュ (4).jpg",
+        ],
+        explanation:"スクラムはボールが投入されるまで押してはならない。投入される前に押した場合、相手にフリーキックが与えられる。" ,
+        relatedVideos: [
+
+        ],
+        youtubeVideo:null
       },
     ]
   },
