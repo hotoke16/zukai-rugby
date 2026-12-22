@@ -732,7 +732,97 @@ const STUDY_THEMES = [
       },
     ]
   },
-  { id: "maul", title: "モール", isPublished: false, lessons: [] },
+  { id: "maul",
+    title: "モール",
+    isPublished: true,
+    lessons: [
+      {
+        id: "maul01",
+        title: "モールの成立条件",
+        images: [
+          "/img/33.モール成立 (1).jpg",
+          "/img/33.モール成立 (2).jpg",
+          "/img/33.モール成立 (3).jpg",
+        ],
+        explanation:"モールは、ボールを持っているプレイヤーが立った状態で、各チーム1人以上が組み合えば成立する。モール成立後は、ディフェンス側は相手の足をもつなど、モールを崩す行為をしてはならない。" ,
+        relatedVideos: [],
+        youtubeVideo: {
+          title: "モールの４つ反則について！オブストラクション・コラプシング・オフサイド・アンプレアブルを図解解説！",
+          url: "https://youtu.be/iz_B32c5yNI"
+        }
+      },
+      {
+        id: "maul02",
+        title: "モールの参加方法",
+        images: [
+          "/img/75.モール参加方法 (1).jpg",
+          "/img/75.モール参加方法 (2).jpg",
+          "/img/75.モール参加方法 (3).jpg",
+      ],
+        explanation:"モールに参加するには自陣側からでなくてはならない。横からあるいは前から参加した場合はオフサイドになる。" ,
+        relatedVideos: [
+          {
+          platform: "x", // "x" または "instagram"
+          title: "南アフリカのモールに対して、日本が自陣側からモールに参加しているシーン",
+          url: "https://x.com/rugbyworldcup/status/1696261276396146844"
+          },
+      ],
+        youtubeVideo: {
+          title: "モールの４つ反則について！オブストラクション・コラプシング・オフサイド・アンプレアブルを図解解説！",
+          url: "https://youtu.be/iz_B32c5yNI"
+        }
+    },
+      {
+        id: "maul03",
+        title: "モールは2度止まったら終了",
+        images: [
+          "/img/76.モール 継続条件 (1).jpg",
+          "/img/76.モール 継続条件 (2).jpg",
+          "/img/76.モール 継続条件 (3).jpg",
+          "/img/76.モール 継続条件 (4).jpg",
+        ],
+        explanation:"モールは進んでいる限り、押し続けることができる。1度止まっても5秒以内に再び押し進められればモールは継続され、2度止まったら5秒以内にボールを出さなければならない。出せない場合は相手ボールスクラムになる。" ,
+        relatedVideos: [
+          {
+          platform: "x", // "x" または "instagram"
+          title: "白のモールが止まって、レフリーに1度止まった合図を出され、これ以上進めないと判断してボールを出したシーン",
+          url: "https://x.com/rugbyontnt/status/1860435347898806726"
+          },
+        ],
+        youtubeVideo: {
+          title: "モールの４つ反則について！オブストラクション・コラプシング・オフサイド・アンプレアブルを図解解説！",
+          url: "https://youtu.be/iz_B32c5yNI"
+        }
+      },
+      {
+        id: "maul04",
+        title: "モールはかきわけてよい",
+        images: [
+          "/img/77.モール かき分け(1).jpg",
+          "/img/77.モール かき分け(3).jpg",
+          "/img/77.モール かき分け(2).jpg",
+        ],
+          explanation:"モールに自陣側から参加していれは、密集をかき分けて前に進んでもよい" ,
+          relatedVideos: [],
+          youtubeVideo:null
+      },
+      {
+        id: "maul05",
+        title: "モールアンプレアブル",
+        images: [
+          "/img/78.モールアンプレアブル (1).jpg",
+          "/img/78.モールアンプレアブル (2).jpg",
+          "/img/78.モールアンプレアブル (3).jpg",
+        ],
+        explanation:"モール中、ボールが出せない状況になった（モールアンプレアブル）場合、相手ボールスクラムで再開される。" ,
+        relatedVideos: [],
+        youtubeVideo: {
+          title: "モールの４つ反則について！オブストラクション・コラプシング・オフサイド・アンプレアブルを図解解説！",
+          url: "https://youtu.be/iz_B32c5yNI"
+        }
+      },
+  ]
+  },
   { id: "pk-fk", title: "ペナルティキック・フリーキック", isPublished: false, lessons: [] },
   { id: "scoring-kick", title: "スコアリングキック", isPublished: false, lessons: [] },
   { id: "referee", title: "レフリー", isPublished: false, lessons: [] },
